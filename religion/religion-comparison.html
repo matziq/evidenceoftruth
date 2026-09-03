@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Religion Comparison — Centered on The Church of Jesus Christ of Latter-day Saints</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<style>
+  :root {
+    --lds-blue: #003366;
+    --lds-gold: #c9a961;
+    --bg: #f5f3ee;
+    --panel: #ffffff;
+    --ink: #1f1f1f;
+    --muted: #555;
+    --rule: #d8d3c4;
+    --accent: #0b3d91;
+    --highlight: #fff7d6;
+    --header-grad-start: #003366;
+    --header-grad-end: #1a4d8c;
+    --header-ink: #ffffff;
+    --card-grad-start: #fafaf6;
+    --card-grad-end: #ffffff;
+    --lds-card-bg: #fdf8e7;
+    --lds-distinct-ink: #5a4a14;
+    --lds-name-ink: #6b5318;
+    --lds-h3-ink: #8a6d1b;
+    --tooltip-bg: #222;
+    --tooltip-ink: #ffffff;
+    --summary-agree-bg: #e8f5e9;
+    --summary-agree-border: #4caf50;
+    --summary-agree-ink: #1b5e20;
+    --summary-differ-bg: #fff3e0;
+    --summary-differ-border: #ff9800;
+    --summary-differ-ink: #6e2c00;
+    --btn-bg: rgba(255,255,255,0.15);
+    --btn-bg-hover: rgba(255,255,255,0.28);
+    --btn-ink: #ffffff;
+    --btn-border: rgba(255,255,255,0.35);
+  }
+  [data-theme="dark"] {
+    --lds-blue: #4a7bb5;
+    --lds-gold: #d4b870;
+    --bg: #14171c;
+    --panel: #20242b;
+    --ink: #e8e8e8;
+    --muted: #a8a8a8;
+    --rule: #3a3f47;
+    --accent: #6ba3ff;
+    --highlight: #4a4020;
+    --header-grad-start: #0d1a2e;
+    --header-grad-end: #1a2c4a;
+    --header-ink: #ffffff;
+    --card-grad-start: #232831;
+    --card-grad-end: #20242b;
+    --lds-card-bg: #2c2820;
+    --lds-distinct-ink: #d4b870;
+    --lds-name-ink: #e3c478;
+    --lds-h3-ink: #d4b870;
+    --tooltip-bg: #f0f0f0;
+    --tooltip-ink: #111;
+    --summary-agree-bg: #1c3220;
+    --summary-agree-border: #4caf50;
+    --summary-agree-ink: #b8e6bc;
+    --summary-differ-bg: #3a2818;
+    --summary-differ-border: #ff9800;
+    --summary-differ-ink: #ffcc99;
+    --btn-bg: rgba(255,255,255,0.10);
+    --btn-bg-hover: rgba(255,255,255,0.22);
+    --btn-ink: #ffffff;
+    --btn-border: rgba(255,255,255,0.25);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    transition: background 0.25s, color 0.25s;
+  }
+  header {
+    background: linear-gradient(135deg, var(--header-grad-start), var(--header-grad-end));
+    color: var(--header-ink);
+    padding: 24px 32px;
+    border-bottom: 4px solid var(--lds-gold);
+    position: relative;
+  }
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .header-text { flex: 1; min-width: 260px; }
+  header h1 {
+    margin: 0 0 6px 0;
+    font-size: 26px;
+    font-weight: 600;
+  }
+  header p {
+    margin: 0;
+    opacity: 0.85;
+    font-size: 14px;
+  }
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    border: 1px solid var(--btn-border);
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s;
+  }
+  .icon-btn:hover { background: var(--btn-bg-hover); }
+  .icon-btn svg { width: 18px; height: 18px; }
+  .tap-hint { display: none; }
+  body.touch-mode .hover-hint { display: none; }
+  body.touch-mode .tap-hint { display: inline; }
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+  .controls {
+    background: var(--panel);
+    color: var(--ink);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+    border-top: 3px solid var(--lds-gold);
+    transition: background 0.25s;
+  }
+  .control-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: end;
+  }
+  .control-group {
+    flex: 1;
+    min-width: 220px;
+  }
+  .control-group label {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  select:focus { outline: 2px solid var(--accent); }
+  .lds-toggle {
+    background: var(--lds-card-bg);
+    border: 1px solid var(--lds-gold);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .lds-toggle input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--lds-blue);
+  }
+  .lds-toggle label { font-weight: 600; cursor: pointer; }
+  .lds-toggle .note { color: var(--muted); font-weight: normal; }
+
+  /* Summary box */
+  .summary-box {
+    background: var(--panel);
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    margin-bottom: 16px;
+    overflow: hidden;
+    border-top: 3px solid var(--lds-gold);
+  }
+  .summary-header {
+    padding: 14px 20px;
+    background: linear-gradient(180deg, var(--card-grad-start) 0%, var(--card-grad-end) 100%);
+    border-bottom: 1px solid var(--rule);
+  }
+  .summary-header h2 {
+    margin: 0;
+    font-size: 16px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .summary-header .summary-sub {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .summary-body { padding: 14px 20px 16px; }
+  .summary-section { margin-bottom: 12px; }
+  .summary-section:last-child { margin-bottom: 0; }
+  .summary-section-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .summary-section.agree .summary-section-title { color: var(--summary-agree-ink); }
+  .summary-section.differ .summary-section-title { color: var(--summary-differ-ink); }
+  .summary-row {
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .summary-section.agree .summary-row {
+    background: var(--summary-agree-bg);
+    border-left: 3px solid var(--summary-agree-border);
+    color: var(--summary-agree-ink);
+  }
+  .summary-section.differ .summary-row {
+    background: var(--summary-differ-bg);
+    border-left: 3px solid var(--summary-differ-border);
+    color: var(--summary-differ-ink);
+  }
+  .summary-row strong { font-weight: 700; }
+  .summary-row .axis-values {
+    margin-top: 4px;
+    display: grid;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .summary-row .axis-values .av {
+    display: grid;
+    grid-template-columns: minmax(120px, max-content) 1fr;
+    gap: 8px;
+  }
+  .summary-row .axis-values .av-name { font-weight: 600; opacity: 0.85; }
+
+  .comparison-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .comparison-grid.three-col { grid-template-columns: 1fr 1fr 1fr; }
+  .comparison-grid.topic-grid { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 1100px) {
+    .comparison-grid.topic-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px) {
+    .comparison-grid, .comparison-grid.three-col, .comparison-grid.topic-grid { grid-template-columns: 1fr; }
+  }
+
+  .topic-banner {
+    background: var(--panel);
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    margin-bottom: 16px;
+    overflow: hidden;
+    border-top: 3px solid var(--lds-gold);
+  }
+  .topic-banner-head {
+    padding: 14px 20px;
+    background: linear-gradient(180deg, var(--card-grad-start) 0%, var(--card-grad-end) 100%);
+    border-bottom: 1px solid var(--rule);
+  }
+  .topic-banner-head h2 {
+    margin: 0;
+    font-size: 16px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .topic-banner-head .sub {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .topic-card {
+    background: var(--panel);
+    color: var(--ink);
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    overflow: hidden;
+    border-top: 3px solid var(--accent);
+    padding: 14px 16px 16px;
+  }
+  .topic-card.lds-card { border-top-color: var(--lds-gold); background: var(--lds-card-bg); }
+  .topic-card .t-name {
+    margin: 0 0 4px 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--lds-blue);
+  }
+  .topic-card.lds-card .t-name { color: var(--lds-name-ink); }
+  .topic-card .t-meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .topic-card .t-axis {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .topic-card .t-value {
+    font-size: 14.5px;
+    line-height: 1.45;
+    font-weight: 500;
+  }
+
+  .control-group select:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .controls.topic-mode .lds-toggle {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .religion-card {
+    background: var(--panel);
+    color: var(--ink);
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    overflow: hidden;
+    border-top: 3px solid var(--accent);
+    transition: background 0.25s;
+  }
+  .religion-card.lds-card { border-top-color: var(--lds-gold); }
+  .card-header {
+    padding: 18px 20px 14px;
+    background: linear-gradient(180deg, var(--card-grad-start) 0%, var(--card-grad-end) 100%);
+    border-bottom: 1px solid var(--rule);
+  }
+  .religion-name {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--lds-blue);
+  }
+  .religion-card.lds-card .religion-name { color: var(--lds-name-ink); }
+  .religion-meta {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .religion-meta span { margin-right: 14px; }
+  .card-body { padding: 16px 20px 20px; }
+  .category {
+    margin-bottom: 18px;
+  }
+  .category h3 {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 4px;
+  }
+  .religion-card.lds-card .category h3 { color: var(--lds-h3-ink); }
+  .category p { margin: 0 0 8px 0; font-size: 14px; }
+  .category ul { margin: 0; padding-left: 20px; font-size: 14px; }
+  .category li { margin-bottom: 4px; }
+
+  /* Glossary tooltip */
+  .term {
+    border-bottom: 1px dotted var(--accent);
+    cursor: help;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .term:hover { background: var(--highlight); }
+  #glossary-tooltip {
+    position: fixed;
+    background: var(--tooltip-bg);
+    color: var(--tooltip-ink);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 1.45;
+    width: 320px;
+    max-width: calc(100vw - 24px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+    pointer-events: none;
+    white-space: normal;
+    text-align: left;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s, visibility 0.15s;
+  }
+  #glossary-tooltip.visible {
+    opacity: 1;
+    visibility: visible;
+  }
+  #glossary-tooltip::after {
+    content: '';
+    position: absolute;
+    left: var(--arrow-x, 50%);
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+  }
+  #glossary-tooltip.above::after {
+    top: 100%;
+    border-top-color: var(--tooltip-bg);
+  }
+  #glossary-tooltip.below::after {
+    bottom: 100%;
+    border-bottom-color: var(--tooltip-bg);
+  }
+  .tooltip-close {
+    display: none;
+    margin-top: 6px;
+    text-align: right;
+    font-size: 11px;
+    opacity: 0.7;
+    font-style: italic;
+  }
+  body.touch-mode #glossary-tooltip {
+    pointer-events: auto;
+  }
+  body.touch-mode .tooltip-close { display: block; }
+
+  .lds-distinct {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--lds-card-bg);
+    border-left: 3px solid var(--lds-gold);
+    font-size: 13px;
+    color: var(--lds-distinct-ink);
+    border-radius: 0 4px 4px 0;
+  }
+  .lds-distinct strong { color: var(--lds-name-ink); }
+
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--rule);
+    margin-top: 40px;
+  }
+  .legend {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .empty {
+    background: var(--panel);
+    border: 2px dashed var(--rule);
+    border-radius: 8px;
+    padding: 40px;
+    text-align: center;
+    color: var(--muted);
+  }
+</style>
+<link rel="stylesheet" href="../resource-nav.css">
+</head>
+<body>
+<nav class="lds-resource-nav" aria-label="Evidences of the True Church">
+  <div class="lds-resource-nav__inner">
+    <a class="lds-resource-nav__home" href="../">
+      <span class="lds-resource-nav__mark" aria-hidden="true">E</span>
+      <span><strong>Evidences of the True Church</strong><small>Study resources</small></span>
+    </a>
+  </div>
+</nav>
+<header>
+  <div class="header-inner">
+    <div class="header-text">
+      <h1>A Comparison of World Religions &amp; Christian Traditions</h1>
+      <p>Centered on the doctrine of The Church of Jesus Christ of Latter-day Saints — <span class="hover-hint">hover</span><span class="tap-hint">tap</span> any underlined term for a definition.</p>
+    </div>
+    <div class="header-actions">
+      <button id="home-btn" class="icon-btn" type="button" title="Reset to default view" aria-label="Home — reset comparison">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+        <span>Home</span>
+      </button>
+      <button id="theme-btn" class="icon-btn" type="button" title="Toggle dark mode" aria-label="Toggle dark mode">
+        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span id="theme-label">Dark</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="controls">
+    <div class="control-row">
+      <div class="control-group">
+        <label for="left-select">Left Comparison</label>
+        <select id="left-select"></select>
+      </div>
+      <div class="control-group">
+        <label for="right-select">Right Comparison</label>
+        <select id="right-select"></select>
+      </div>
+      <div class="control-group">
+        <label for="topic-select">Or View By Topic</label>
+        <select id="topic-select"></select>
+      </div>
+    </div>
+    <div class="lds-toggle" id="lds-toggle-row">
+      <input type="checkbox" id="lds-mode" />
+      <label for="lds-mode">Compare against The Church of Jesus Christ of Latter-day Saints</label>
+      <span class="note">— locks LDS into the first column and lets you compare two other traditions side-by-side.</span>
+    </div>
+    <p class="legend">Tip: hover (or tap) any <span class="term" data-def="Words and names with this style have hover-definitions. Try hovering!">underlined term</span> for a popup definition.</p>
+  </div>
+
+  <div id="summary-box"></div>
+  <div id="comparison" class="comparison-grid"></div>
+</div>
+
+<footer>
+  Comparison framed from a Latter-day Saint perspective. Other traditions are described fairly in their own self-understanding where possible. For authoritative teaching, consult each tradition's own sources.
+</footer>
+
+<div id="glossary-tooltip" role="tooltip" aria-hidden="true"></div>
+
+<script>
+// =============================
+// GLOSSARY
+// =============================
+const glossary = {
+  "Trinity": "The classical Christian doctrine (formalized in the Nicene Creed, AD 325/381) that God is one substance (ousia) in three co-equal, co-eternal Persons: Father, Son, and Holy Spirit — one Being, not three.",
+  "Godhead": "In LDS usage, the unity of three distinct, separate Beings — God the Father, Jesus Christ (His resurrected Son), and the Holy Ghost — perfectly united in purpose, will, and love, but not one in substance.",
+  "Restoration": "LDS belief that the original Church established by Jesus Christ fell into apostasy after the apostles died and was restored to the earth in 1830 through the prophet Joseph Smith, including priesthood authority, ordinances, and continuing revelation.",
+  "Apostasy": "A falling away from the original truth. LDS teach a Great Apostasy occurred after the death of the original apostles, removing priesthood authority and corrupting doctrine until the Restoration.",
+  "Priesthood": "The authority of God delegated to man to act in His name. LDS distinguish the Aaronic (preparatory) and Melchizedek (higher) priesthoods, restored by John the Baptist and Peter, James, and John respectively.",
+  "Calvinism": "A Reformed Protestant theology systematized by John Calvin (1509–1564) emphasizing the absolute sovereignty of God, total depravity of humans, unconditional election (predestination), limited atonement, irresistible grace, and perseverance of the saints (TULIP).",
+  "Arminianism": "A Protestant theology (Jacobus Arminius, 1560–1609) emphasizing human free will, conditional election, universal atonement, resistible grace — held by Methodists, most Baptists, and Pentecostals.",
+  "Sola Scriptura": "Latin: 'Scripture alone.' Protestant doctrine that the Bible is the sole infallible rule for faith and practice. LDS reject this in favor of an open canon and continuing revelation through living prophets.",
+  "Sola Fide": "Latin: 'Faith alone.' The Protestant doctrine that salvation is by faith alone, apart from works. LDS teach salvation is by grace through faith, made manifest by repentance, ordinances, and obedience.",
+  "Catholic": "From Greek 'katholikos' (universal). The Catholic (Roman Catholic) Church traces its authority to Peter and the unbroken succession of bishops; it accepts Scripture and Sacred Tradition together, led by the Pope.",
+  "Protestant": "Christian traditions that originated in the 16th-century Reformation (Luther, Calvin, Zwingli) protesting Roman Catholic teaching. Defined by sola scriptura, sola fide, and rejection of papal authority. LDS are NOT Protestant — they reject the creeds both Catholics and Protestants share.",
+  "Orthodox": "Eastern Christian churches (Greek, Russian, Serbian, etc.) that split from Rome in AD 1054 (Great Schism). They share Catholic sacramental theology but reject papal supremacy and the Filioque clause.",
+  "Pope": "The Bishop of Rome, considered by Catholics the successor of Peter and supreme earthly head of the Catholic Church.",
+  "Apostle": "Greek 'one sent forth.' Original twelve disciples of Jesus, plus Paul. LDS believe twelve living apostles lead the restored Church today as special witnesses of Christ.",
+  "Prophet": "One who receives and declares revelation from God. LDS believe a living prophet leads the Church today, in the pattern of Moses, Isaiah, and others.",
+  "Sacrament (LDS) / Eucharist / Communion": "The ordinance of partaking of bread and water (LDS) or bread and wine (most others) in remembrance of Christ's atoning sacrifice. Catholics/Orthodox teach Real Presence; most Protestants teach a symbolic memorial; LDS teach renewal of covenants.",
+  "Baptism": "Initiatory ordinance of immersion (LDS, Baptists, Orthodox, Pentecostals) or sprinkling/pouring (Catholics, Methodists, Lutherans). LDS practice baptism by immersion at age 8 or older for the remission of sins.",
+  "Atonement": "Christ's suffering in Gethsemane and on the cross to redeem mankind from sin and death. LDS uniquely emphasize Gethsemane alongside Calvary, and apply the Atonement to all who ever lived through ordinances for the dead.",
+  "Exaltation": "The LDS doctrine of the highest degree of salvation — to become like God the Father, dwelling eternally in family relationships in the celestial kingdom. Distinct from general salvation/resurrection, which is universal.",
+  "Celestial Kingdom": "The highest of three degrees of glory in LDS theology — where God the Father dwells. Reserved for those who receive all saving ordinances and endure faithful.",
+  "Terrestrial Kingdom": "Middle degree of glory in LDS theology — for honorable people who did not accept the fulness of the gospel.",
+  "Telestial Kingdom": "Lowest degree of glory in LDS theology — for the wicked who eventually receive a measure of glory after suffering for their sins.",
+  "Pre-mortal Existence": "LDS doctrine that all human beings lived as spirit children of Heavenly Parents before being born on earth. This life is the second estate.",
+  "Plan of Salvation": "LDS framework describing the purpose of life — pre-mortal existence, mortal probation, atonement, resurrection, judgment, and degrees of glory.",
+  "Book of Mormon": "Sacred LDS scripture, published 1830, presented as an ancient record of God's dealings with peoples in the Americas, translated by Joseph Smith from gold plates. Subtitled 'Another Testament of Jesus Christ.'",
+  "Doctrine and Covenants": "A book of LDS scripture containing revelations given primarily to Joseph Smith and successive prophets — a record of the Restoration in progress.",
+  "Pearl of Great Price": "An LDS scripture containing the Book of Moses, Book of Abraham, Joseph Smith—Matthew, Joseph Smith—History, and the Articles of Faith.",
+  "Joseph Smith": "Founder of the Latter-day Saint movement (1805–1844). LDS believe God the Father and Jesus Christ appeared to him in 1820 (the First Vision), commencing the Restoration.",
+  "First Vision": "LDS founding event — Joseph Smith's 1820 theophany in which he reported seeing God the Father and Jesus Christ as two distinct, glorified Beings, answering his prayer about which church to join.",
+  "Temple (LDS)": "Dedicated houses of the Lord, distinct from meetinghouses, where Latter-day Saints receive higher ordinances — endowments, sealings, and proxy ordinances for the dead.",
+  "Sealing": "LDS temple ordinance binding husband and wife (and children to parents) for time and all eternity, not merely 'until death do us part.'",
+  "Endowment": "An LDS temple ordinance in which adults receive instruction about the plan of salvation and make sacred covenants with God.",
+  "Word of Wisdom": "LDS health code (Doctrine and Covenants 89) prohibiting alcohol, tobacco, coffee, tea, and harmful drugs.",
+  "Tithing": "Donating one-tenth of one's increase to the Church. Practiced by LDS as a commandment with promised blessings; also taught by many Christian traditions, often as a guideline rather than commandment.",
+  "Unitarian": "A theological position rejecting the Trinity in favor of belief that God is one Person. Historical Unitarians (e.g., Servetus, modern Unitarian Universalists) generally view Jesus as a great teacher or prophet rather than God Incarnate. LDS reject the Trinity but affirm Christ's full divinity, so are not Unitarian in the classical sense.",
+  "Trinitarian": "One who affirms the Nicene doctrine of the Trinity — that God is one Being in three co-equal Persons. Catholics, Orthodox, and mainstream Protestants are Trinitarian.",
+  "Nicene Creed": "Statement of Christian belief formulated at the Councils of Nicaea (AD 325) and Constantinople (AD 381) defining the Trinity and the full divinity of Christ. Accepted by Catholics, Orthodox, and most Protestants; LDS reject it as a post-apostolic creed.",
+  "Apostles' Creed": "Early Christian statement of faith, accepted by most Christian traditions; LDS reject the line 'descended into hell' as interpreted creedally and reject creeds as binding.",
+  "Saint": "In LDS usage, any baptized member of the Church (as in the New Testament 'saints in Christ Jesus'). In Catholic/Orthodox usage, a deceased person formally canonized for exemplary holiness.",
+  "Canonization": "The Catholic/Orthodox process by which a deceased person is formally declared a saint, worthy of veneration.",
+  "Veneration": "Honoring saints, icons, or relics — distinguished from worship (latria), which Catholics/Orthodox reserve for God alone.",
+  "Eucharist": "Catholic/Orthodox term for the sacrament of bread and wine, believed to become the literal body and blood of Christ (transubstantiation in Catholicism).",
+  "Transubstantiation": "Catholic doctrine that during the Mass, the bread and wine are substantially changed into the body and blood of Christ, though the appearances remain.",
+  "Consubstantiation": "Lutheran-leaning view that Christ's body and blood are present 'in, with, and under' the bread and wine — without the elements changing substance.",
+  "Mass": "The Catholic liturgical service centered on the Eucharist.",
+  "Liturgy": "A set order of public worship — used especially in Catholic, Orthodox, Anglican, and Lutheran traditions.",
+  "Reformation": "16th-century European movement (Luther's 95 Theses, 1517) that produced Protestantism — emphasizing scripture, faith, and grace alone against perceived Catholic abuses.",
+  "Born Again": "Term from John 3:3 used especially by Evangelicals and Baptists to describe a conscious conversion experience. LDS view being born again as a process beginning at baptism and continuing through covenant life.",
+  "Evangelical": "Protestant movement emphasizing personal conversion, biblical authority, the cross, and active evangelism. Includes most Baptists, many non-denominational churches, and Pentecostals.",
+  "Pentecostal": "Christian tradition emphasizing the post-conversion baptism of the Holy Spirit, often evidenced by speaking in tongues, healing, and prophecy — emerging from the 1906 Azusa Street Revival.",
+  "Speaking in Tongues": "Glossolalia — utterances believed to be a spiritual gift. Pentecostals/Charismatics view it as evidence of Spirit baptism; LDS view it as a New Testament gift that operated at the Restoration but is not typically sought today.",
+  "Predestination": "Doctrine, especially in Calvinism, that God has eternally decreed who will be saved and who will be damned, independent of human choice.",
+  "Free Agency / Moral Agency": "LDS doctrine that all souls were given the ability to choose between good and evil — central to the plan of salvation. Contrasts with strict Calvinist predestination.",
+  "Original Sin": "Catholic/Protestant doctrine that all humans inherit guilt and a fallen nature from Adam. LDS affirm a fallen nature but reject inherited guilt — the 2nd Article of Faith: 'men will be punished for their own sins, and not for Adam's transgression.'",
+  "Total Depravity": "Calvinist doctrine that every part of human nature is corrupted by sin, rendering humans incapable of choosing God without irresistible grace. LDS reject this.",
+  "Grace": "God's enabling and saving power, freely given through Jesus Christ. Protestants emphasize salvation by grace alone through faith alone. LDS teach that we are saved by grace, 'after all we can do' (2 Nephi 25:23).",
+  "Jehovah": "The covenant name of God (YHWH) in the Hebrew Bible. LDS identify Jehovah specifically as the pre-mortal Jesus Christ; Jews and most Christians use it as a name of the single God.",
+  "Elohim": "Hebrew word for God. In LDS usage, the personal name of God the Father.",
+  "Watchtower": "Common shorthand for the Watch Tower Bible and Tract Society — the governing organization of Jehovah's Witnesses.",
+  "Jehovah's Witnesses": "Restorationist Christian sect founded by Charles Taze Russell in the 1870s. They reject the Trinity, reject the cross, refuse blood transfusions, do not celebrate birthdays or most holidays, and expect Armageddon imminently.",
+  "Armageddon": "The final battle expected at Christ's return, named after Megiddo in Israel. Jehovah's Witnesses uniquely emphasize this as imminent and central to their message.",
+  "Seventh-day Adventist": "Protestant denomination founded after the Millerite movement (1844 Great Disappointment), emphasizing Saturday Sabbath, the imminent return of Christ, and the prophetic writings of Ellen G. White.",
+  "Sabbath": "Day of rest and worship. Most Christians observe Sunday (the Lord's Day, commemorating the Resurrection); Seventh-day Adventists and Jews observe Saturday (the biblical seventh day).",
+  "Lutheran": "Protestant tradition founded by Martin Luther (1517). Emphasizes justification by faith alone, two sacraments (baptism, Eucharist), real presence in communion (consubstantiation-like), and infant baptism.",
+  "Methodist": "Protestant tradition originating with John Wesley in 18th-century England. Arminian in soteriology, emphasizes personal holiness, sanctification, and social justice.",
+  "Baptist": "Protestant tradition emphasizing believer's baptism by immersion (not infants), congregational church government, the priesthood of all believers, and sola scriptura. Largest U.S. Protestant family.",
+  "Believer's Baptism": "The Baptist practice of baptizing only those old enough to profess faith — rejecting infant baptism.",
+  "Infant Baptism": "Baptism of infants, practiced by Catholics, Orthodox, Lutherans, Methodists, Anglicans. Rejected by Baptists, Pentecostals, and LDS, who teach baptism follows accountability (LDS: age 8).",
+  "Hinduism": "World's third-largest religion, originating in the Indian subcontinent. Diverse traditions affirming many gods/manifestations of one ultimate reality (Brahman), reincarnation (samsara), karma, and liberation (moksha).",
+  "Brahman": "In Hinduism, the ultimate, unchanging reality — the source of all being. Different schools see Brahman as personal (Vishnu, Shiva) or impersonal.",
+  "Karma": "The law of moral cause and effect, in Hinduism, Buddhism, Jainism, Sikhism. Good and evil actions produce corresponding consequences across lifetimes.",
+  "Reincarnation / Samsara": "The cycle of birth, death, and rebirth in Hindu, Buddhist, Jain, and Sikh thought. The goal is liberation from this cycle. LDS reject reincarnation in favor of a single mortal probation followed by resurrection.",
+  "Moksha": "Hindu liberation — release from the cycle of samsara and union with Brahman.",
+  "Dharma": "In Hinduism/Buddhism, righteous duty, moral law, or the teaching of the Buddha.",
+  "Vedas": "The oldest sacred Hindu scriptures, including the Rigveda, Samaveda, Yajurveda, and Atharvaveda.",
+  "Bhagavad Gita": "Influential Hindu scripture — a dialogue between Prince Arjuna and the god Krishna on duty, devotion, and the nature of reality.",
+  "Buddhism": "Religion/philosophy founded by Siddhartha Gautama (the Buddha, c. 5th century BC) in India, teaching the Four Noble Truths, the Eightfold Path, and the goal of nirvana — release from suffering and the cycle of rebirth.",
+  "Nirvana": "In Buddhism, the cessation of suffering and the cycle of rebirth — the ultimate goal. Often described as the 'blowing out' of craving and ignorance.",
+  "Four Noble Truths": "The core of Buddhist teaching: (1) life involves suffering, (2) suffering arises from craving, (3) suffering can cease, (4) the Eightfold Path leads to its cessation.",
+  "Eightfold Path": "Buddhist path to liberation: right view, intention, speech, action, livelihood, effort, mindfulness, concentration.",
+  "Buddha": "'The Awakened One' — Siddhartha Gautama, founder of Buddhism. Not viewed as a god but as an enlightened teacher.",
+  "Islam": "Monotheistic religion founded by the prophet Muhammad in 7th-century Arabia. Teaches submission (Islam) to Allah, the one God, and follows the Qur'an as God's final revelation.",
+  "Allah": "Arabic word for God, used by Muslims (and Arabic-speaking Christians). Strictly one — Islam emphatically rejects the Trinity and any 'partners' with God.",
+  "Muhammad": "Prophet of Islam (c. AD 570–632), believed by Muslims to be the final messenger of God, receiving the Qur'an from the angel Gabriel.",
+  "Qur'an": "The holy book of Islam, believed by Muslims to be the literal word of Allah revealed to Muhammad.",
+  "Five Pillars": "Core Islamic practices: shahada (confession of faith), salat (five daily prayers), zakat (almsgiving), sawm (fasting in Ramadan), hajj (pilgrimage to Mecca).",
+  "Shahada": "The Islamic confession of faith: 'There is no god but Allah, and Muhammad is His messenger.'",
+  "Sunni / Shia": "The two main branches of Islam, divided over succession after Muhammad. Sunnis (~85%) accepted the first four caliphs; Shias hold that Ali, Muhammad's cousin, was the rightful successor.",
+  "Judaism": "The covenant religion of the Jewish people, tracing back to Abraham, Isaac, Jacob, and Moses. Affirms one God, the Torah, and the coming of the Messiah (still awaited).",
+  "Torah": "The first five books of the Hebrew Bible (Genesis, Exodus, Leviticus, Numbers, Deuteronomy) — the most sacred Jewish scripture. Also broadly refers to all Jewish teaching.",
+  "Talmud": "Central rabbinic Jewish text — commentary and discussion on the Mishnah (oral law). The two main compilations are the Babylonian and Jerusalem Talmuds.",
+  "Messiah": "Hebrew 'anointed one.' Jews await a coming Davidic king who will restore Israel. Christians (including LDS) believe Jesus is the Messiah and will return in glory.",
+  "Sikhism": "Monotheistic religion founded by Guru Nanak in 15th-century Punjab (India). Teaches one God, equality of all people, honest labor, and remembrance of God's name.",
+  "Guru": "In Sikhism, a divinely-inspired teacher. Sikhs honor ten human Gurus (Nanak through Gobind Singh) and the Guru Granth Sahib (their scripture) as the eternal living Guru.",
+  "Guru Granth Sahib": "The central holy scripture of Sikhism — treated as the eternal living Guru.",
+  "Bahá'í Faith": "Religion founded in 19th-century Persia by Bahá'u'lláh. Teaches the oneness of God, the unity of religions, and progressive revelation through a series of Manifestations (including Moses, Jesus, Muhammad, the Báb, and Bahá'u'lláh).",
+  "Progressive Revelation": "The idea (held by Bahá'ís, and in a different sense by LDS) that God reveals His will incrementally through messengers suited to each age.",
+  "Theosis / Deification": "Eastern Orthodox doctrine that humans can become 'partakers of the divine nature' (2 Peter 1:4) — sharing in God's life and likeness while remaining distinct from His essence. LDS exaltation has parallels but goes further, teaching humans can become joint-heirs with Christ.",
+  "Filioque": "Latin 'and from the Son.' Clause added to the Nicene Creed in the West (the Holy Spirit proceeds from the Father and the Son), rejected by Eastern Orthodoxy — a major cause of the AD 1054 Schism.",
+  "Real Presence": "Doctrine that Christ is truly, objectively present in the Eucharist. Catholics, Orthodox, Lutherans (in varying senses); contrasted with the Baptist/Evangelical/LDS view of memorial.",
+  "Sanctification": "The process of being made holy after conversion. Methodists/Wesleyans emphasize a 'second blessing'; LDS see it as a lifelong covenant process.",
+  "Anointing of the Sick": "Catholic sacrament for the seriously ill. LDS practice a similar ordinance of administering to the sick via priesthood blessing with consecrated oil.",
+  "Confirmation": "Sacrament/ordinance following baptism in which the Holy Spirit is conferred. Catholic, Orthodox, Lutheran, and LDS all practice forms of this (LDS: 'Confirmation' and 'Gift of the Holy Ghost' by laying on of hands).",
+  "Confession": "Catholic/Orthodox sacrament of reconciliation — confessing sins to a priest for absolution. LDS confess serious sins to a bishop, but everyday repentance is private between the person and God.",
+  "Continuing Revelation": "LDS doctrine that God continues to reveal His will today through living prophets and apostles, and through personal revelation to all who seek it.",
+  "Open Canon": "The LDS belief that scripture is not closed — additional scripture can be added by revelation. Contrasts with the Protestant/Catholic closed canon.",
+  "Articles of Faith": "Thirteen statements written by Joseph Smith in 1842 summarizing core LDS beliefs.",
+  "Mormon": "Common but informal name for members of The Church of Jesus Christ of Latter-day Saints, after the Book of Mormon. The Church prefers 'Latter-day Saint' or its full name.",
+  "Heavenly Parents": "LDS doctrine that humans are spirit children of a Heavenly Father and a Heavenly Mother. The Family: A Proclamation to the World (1995) affirms this.",
+  "Saved by Grace": "The Christian doctrine that humans cannot earn salvation — it is God's gift through Christ. LDS affirm grace but pair it with covenant faithfulness (Articles of Faith 3)."
+};
+
+// Mark up terms in HTML with hover popups
+function markupTerms(html) {
+  if (!html) return '';
+  // Sort longest-first so multi-word terms get matched before substrings
+  const terms = Object.keys(glossary).sort((a, b) => b.length - a.length);
+  let out = html;
+  const placeholders = [];
+  terms.forEach(term => {
+    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp('(?<![\\w>])(' + escaped + ')(?![\\w<])', 'i');
+    const match = out.match(re);
+    if (match) {
+      const def = glossary[term].replace(/"/g, '&quot;');
+      const matchedText = match[1];
+      const placeholder = `@@TERM${placeholders.length}@@`;
+      placeholders.push(`<span class="term" tabindex="0" data-def="${def}">${matchedText}</span>`);
+      out = out.replace(re, placeholder);
+    }
+  });
+  placeholders.forEach((repl, i) => {
+    out = out.split(`@@TERM${i}@@`).join(repl);
+  });
+  return out;
+}
+
+// =============================
+// RELIGION DATA
+// =============================
+const religions = {
+  lds: {
+    name: "The Church of Jesus Christ of Latter-day Saints",
+    short: "Latter-day Saints (LDS)",
+    founded: "AD 1830 (Restoration)",
+    founder: "Joseph Smith (prophet)",
+    adherents: "~17.5 million",
+    isLDS: true,
+    axes: {
+      "Nature of God": "Three separate Beings (Godhead)",
+      "View of Jesus": "Divine Son and Savior",
+      "Scripture Canon": "Open — Bible + Restoration scriptures",
+      "Continuing Revelation": "Yes — living prophets and apostles",
+      "Baptism": "Immersion at age 8+",
+      "Afterlife": "Resurrection, judgment, three degrees of glory + exaltation",
+      "Authority": "Restored priesthood through Joseph Smith"
+    },
+    theology: "Believe in the Godhead — three separate, distinct Beings: God the Father (Elohim), Jesus Christ (Jehovah, the pre-mortal Son), and the Holy Ghost — perfectly unified in purpose but NOT one in substance. Reject the Nicene Trinity as a post-apostolic creed. The Father and the Son have glorified bodies of flesh and bone; the Holy Ghost is a personage of spirit. Humans are literal spirit children of Heavenly Parents.",
+    scripture: "Open canon: the Bible (King James Version), the Book of Mormon (Another Testament of Jesus Christ), the Doctrine and Covenants, and the Pearl of Great Price. Continuing Revelation through a living prophet and twelve apostles. Reject sola scriptura.",
+    salvation: "Salvation is by grace through faith, manifested by repentance, baptism, receiving the Holy Ghost, and enduring to the end. Universal resurrection through Christ's Atonement. Three degrees of glory after judgment — Celestial, Terrestrial, Telestial Kingdoms. Exaltation (the highest celestial reward) is for those who receive all saving ordinances and become like Heavenly Father. Pre-mortal Existence and a Plan of Salvation frame this life as a mortal probation.",
+    practices: "Baptism by immersion at age 8 or older. Sacrament (bread and water) renewing baptismal covenants weekly. Temple ordinances: Endowment and Sealing (eternal marriage). Word of Wisdom (no alcohol, tobacco, coffee, tea). Tithing. Three-hour Sunday worship simplified to two-hour 'come, follow me' model. Lay priesthood — no paid clergy. Missionary service.",
+    distinct: "LDS are neither Catholic nor Protestant — they reject the creeds that define both. The defining LDS claim is Restoration: priesthood authority, ordinances, and continuing revelation returned to the earth through Joseph Smith."
+  },
+  catholic: {
+    name: "Roman Catholic Church",
+    short: "Catholic",
+    founded: "Apostolic era (claim Petrine succession)",
+    founder: "Jesus Christ (via the Apostle Peter)",
+    adherents: "~1.36 billion",
+    axes: {
+      "Nature of God": "Trinity — one Being in three Persons",
+      "View of Jesus": "Divine Son and Savior",
+      "Scripture Canon": "Closed — Bible + Sacred Tradition",
+      "Continuing Revelation": "No — Magisterium interprets deposit of faith",
+      "Baptism": "Infant baptism by pouring",
+      "Afterlife": "Heaven, Hell, Purgatory",
+      "Authority": "Apostolic succession through the Pope"
+    },
+    theology: "Trinitarian — one God in three Persons (Nicene Creed). Jesus is fully God and fully man (Chalcedonian definition). Mary is venerated as Theotokos (God-bearer) and Immaculate Conception. Veneration of saints, angels, and relics.",
+    scripture: "Sacred Scripture (73 books — including Deuterocanonical/Apocrypha) AND Sacred Tradition, both interpreted authoritatively by the Magisterium under the Pope. Closed canon. Reject sola scriptura.",
+    salvation: "Salvation by grace through faith, lived out through the seven sacraments and good works. Heaven, Hell, and Purgatory (a state of purification before heaven). Original Sin inherited from Adam — removed by infant baptism. Mortal vs. venial sins distinguished.",
+    practices: "Seven sacraments: Baptism (infant), Confirmation, Eucharist (Mass, transubstantiation), Reconciliation (Confession), Anointing of the Sick, Holy Orders, Matrimony. Celibate priesthood. Liturgical calendar. Marian devotions, rosary, veneration of saints and icons. Lent, Holy Days of Obligation.",
+    distinct: "Vs. LDS: Catholics claim unbroken Petrine succession — LDS claim that authority was lost in the Great Apostasy and restored in 1830. Catholic Trinity ≠ LDS Godhead. Catholic closed canon ≠ LDS open canon. No temple endowments, eternal sealings, or proxy work for the dead."
+  },
+  orthodox: {
+    name: "Eastern Orthodox Church",
+    short: "Eastern Orthodox",
+    founded: "Apostolic era (formally separate after 1054 Great Schism)",
+    founder: "Jesus Christ (via apostolic succession)",
+    adherents: "~220 million",
+    axes: {
+      "Nature of God": "Trinity — one Being in three Persons (rejects Filioque)",
+      "View of Jesus": "Divine Son and Savior",
+      "Scripture Canon": "Closed — Bible + Sacred Tradition + Ecumenical Councils",
+      "Continuing Revelation": "No — guarded by Ecumenical Councils and Tradition",
+      "Baptism": "Infant baptism by triple immersion",
+      "Afterlife": "Heaven, Hell (no formal Purgatory)",
+      "Authority": "Apostolic succession through patriarchs and bishops"
+    },
+    theology: "Trinitarian, but reject the Filioque clause (Holy Spirit proceeds from the Father, not 'from the Father and the Son'). Strong emphasis on Theosis — the believer being deified by partaking of divine grace. Veneration of icons, saints, and Mary (Theotokos).",
+    scripture: "Bible (slightly different OT canon than Catholic) plus Sacred Tradition, the writings of the Church Fathers, and the seven Ecumenical Councils. Closed canon.",
+    salvation: "Salvation as a lifelong process of Theosis — being made like God by grace, through the sacramental life of the Church. Less juridical (legal) and more therapeutic in framing than the Western view. Heaven and Hell; no formal doctrine of Purgatory.",
+    practices: "Seven mysteries (sacraments). Divine Liturgy (often St. John Chrysostom's). Married priesthood (parish priests can marry before ordination; bishops are monastics). Strict fasting calendar. Iconography is central. Eastern emphasis on mystery, beauty, and continuity.",
+    distinct: "Vs. LDS: Orthodox Theosis has fascinating parallels to LDS exaltation ('God became man so that man might become god' — St. Athanasius), but Orthodox theology insists humans remain creatures sharing in God's energies, not His essence. LDS teach humans are literal spirit offspring of God and can become joint-heirs with Christ."
+  },
+  baptist: {
+    name: "Baptist",
+    short: "Baptist",
+    founded: "17th century (John Smyth, 1609)",
+    founder: "Various Reformation-era leaders",
+    adherents: "~100 million globally",
+    axes: {
+      "Nature of God": "Trinity — one Being in three Persons",
+      "View of Jesus": "Divine Son and Savior",
+      "Scripture Canon": "Closed — Bible alone (sola scriptura)",
+      "Continuing Revelation": "No — Bible is sufficient",
+      "Baptism": "Immersion of believers (no infants)",
+      "Afterlife": "Heaven or Hell",
+      "Authority": "Local congregational autonomy"
+    },
+    theology: "Trinitarian, evangelical Protestant. Affirm the Nicene Creed in substance (though many congregations are non-creedal in form). Most are Arminian-leaning on free will, though Reformed Baptists are Calvinist. Strong emphasis on personal conversion (Born Again).",
+    scripture: "Bible alone — sola scriptura. Closed canon. The believer interprets Scripture under the Holy Spirit's guidance (priesthood of all believers). No binding tradition or hierarchy.",
+    salvation: "Saved by Grace through faith alone (sola fide). Many Baptists hold 'once saved, always saved' (eternal security). Heaven for the saved, Hell for the lost. No purgatory or post-mortem opportunity.",
+    practices: "Believer's Baptism by full immersion (no infant baptism). Communion as a symbolic memorial (Zwinglian view) — usually monthly or quarterly. Congregational church government (each local church autonomous). Sunday worship; emphasis on preaching. Active evangelism, missions, Sunday School.",
+    distinct: "Vs. LDS: Both practice adult baptism by immersion, but Baptists reject continuing revelation, prophets, additional scripture, temple ordinances, and the Godhead view. Baptists view LDS as a separate religion — not Christian in the creedal sense."
+  },
+  lutheran: {
+    name: "Lutheranism",
+    short: "Lutheran",
+    founded: "1517 (Martin Luther's 95 Theses)",
+    founder: "Martin Luther",
+    adherents: "~75 million",
+    axes: {
+      "Nature of God": "Trinity — one Being in three Persons",
+      "View of Jesus": "Divine Son and Savior",
+      "Scripture Canon": "Closed — Bible alone (sola scriptura)",
+      "Continuing Revelation": "No — Bible is sufficient",
+      "Baptism": "Infant baptism by pouring or sprinkling",
+      "Afterlife": "Heaven or Hell",
+      "Authority": "Ordained pastors; Lutheran Confessions"
+    },
+    theology: "Trinitarian. Affirm the Apostles', Nicene, and Athanasian Creeds, plus the Book of Concord. Justification by faith alone (sola fide) is the central doctrine. Two kinds of righteousness — passive (before God) and active (before neighbor).",
+    scripture: "Sola Scriptura. Bible (Protestant 66-book canon) as the sole authoritative rule. Lutheran Confessions (Augsburg, Smalcald, etc.) are authoritative as faithful summaries.",
+    salvation: "Saved by Grace alone, through faith alone, on account of Christ alone. Heaven and Hell. Reject Purgatory. Believe in 'sacramental union' in the Eucharist — Christ's body and blood are truly present 'in, with, and under' the bread and wine.",
+    practices: "Two sacraments: Baptism (infant, by sprinkling or pouring) and Eucharist (frequent, with real presence). Liturgical worship. Ordained pastors (men in confessional Lutheran bodies; men and women in liberal ones). Confirmation around age 14.",
+    distinct: "Vs. LDS: Lutherans hold the most pointed Reformation doctrine of 'faith alone' — LDS teach faith manifested through covenant works. Lutheran infant baptism by sprinkling differs from LDS immersion at accountability. No restoration claims."
+  },
+  methodist: {
+    name: "Methodism / Wesleyanism",
+    short: "Methodist",
+    founded: "18th century (John Wesley, c. 1738)",
+    founder: "John & Charles Wesley",
+    adherents: "~80 million",
+    axes: {
+      "Nature of God": "Trinity — one Being in three Persons",
+      "View of Jesus": "Divine Son and Savior",
+      "Scripture Canon": "Closed — Bible primary (Wesleyan Quadrilateral)",
+      "Continuing Revelation": "No — Bible is final authority",
+      "Baptism": "Infant or believer baptism by various modes",
+      "Afterlife": "Heaven or Hell",
+      "Authority": "Connectional polity with bishops"
+    },
+    theology: "Trinitarian, Arminian. Emphasis on prevenient grace (God's grace before conversion that enables free response), justification, and Sanctification — even 'Christian perfection' or entire sanctification as a 'second work of grace.'",
+    scripture: "Sola Scriptura as the primary authority, balanced by the Wesleyan Quadrilateral: Scripture, Tradition, Reason, and Experience.",
+    salvation: "Saved by Grace through faith — but rejected unconditional Predestination. Salvation can be lost through persistent unbelief. Heaven and Hell. Strong emphasis on holiness and social justice.",
+    practices: "Two sacraments: Baptism (infant or believer) and Eucharist (real presence, generally monthly). Connectional polity with bishops. Class meetings, hymn singing (Charles Wesley wrote thousands), open Communion, emphasis on small groups and 'methodical' spiritual disciplines.",
+    distinct: "Vs. LDS: Methodists share an emphasis on holiness, repentance, and ongoing transformation. But they reject restoration, additional scripture, and temple work. LDS doctrine of progression toward Godliness goes further than Wesleyan sanctification."
+  },
+  pentecostal: {
+    name: "Pentecostalism",
+    short: "Pentecostal",
+    founded: "1906 (Azusa Street Revival)",
+    founder: "William J. Seymour (movement)",
+    adherents: "~280 million (incl. Charismatics)",
+    axes: {
+      "Nature of God": "Trinity — one Being in three Persons",
+      "View of Jesus": "Divine Son and Savior",
+      "Scripture Canon": "Closed — Bible alone (sola scriptura)",
+      "Continuing Revelation": "Charismatic gifts to individuals (not binding scripture)",
+      "Baptism": "Immersion of believers",
+      "Afterlife": "Heaven or Hell",
+      "Authority": "Spirit-led pastors and prophets"
+    },
+    theology: "Trinitarian (most groups; Oneness Pentecostals are non-Trinitarian — they baptize only in Jesus' name). Emphasis on the post-conversion Baptism in the Holy Spirit, often evidenced by Speaking in Tongues, healing, prophecy, and miracles.",
+    scripture: "Sola Scriptura, but with strong emphasis on ongoing supernatural gifts and the prophetic voice today. Bible as inerrant Word of God.",
+    salvation: "Born Again by repentance and faith; many also teach a 'second work of grace' (Spirit Baptism). Most are Arminian — salvation can be forfeited. Heaven and Hell; some teach a literal millennium and dispensational eschatology.",
+    practices: "Believer's baptism by immersion. Communion (symbolic). Exuberant, Spirit-led worship — singing, prophecy, healing, tongues. Lay-led and pastor-led. Strong evangelism and global missions. Often modest dress codes and behavioral standards.",
+    distinct: "Vs. LDS: Both affirm spiritual gifts and ongoing revelation in some sense. But Pentecostals see revelation as charismatic gift to individuals, not as binding scripture or authoritative pronouncements through living prophets and apostles."
+  },
+  sda: {
+    name: "Seventh-day Adventist Church",
+    short: "Seventh-day Adventist",
+    founded: "1863 (formal organization; movement after the 1844 'Great Disappointment')",
+    founder: "Ellen G. White, James White, Joseph Bates",
+    adherents: "~22 million",
+    axes: {
+      "Nature of God": "Trinity — one Being in three Persons",
+      "View of Jesus": "Divine Son and Savior",
+      "Scripture Canon": "Closed — Bible alone; Ellen G. White as 'lesser light'",
+      "Continuing Revelation": "Limited — Ellen G. White's prophetic counsel",
+      "Baptism": "Immersion of believers",
+      "Afterlife": "Saved live forever; wicked annihilated (no eternal hell)",
+      "Authority": "General Conference; Ellen G. White's writings"
+    },
+    theology: "Trinitarian, Protestant. Affirm sola scriptura but also regard Ellen G. White's writings as a 'lesser light' inspired by God. Distinctive doctrines: Saturday Sabbath, conditional immortality (the dead are unconscious until resurrection), annihilationism (the wicked are destroyed, not eternally tormented), and the Investigative Judgment beginning 1844.",
+    scripture: "Bible alone as final authority. Ellen G. White's writings (Conflict of the Ages series, etc.) are valued as prophetic counsel.",
+    salvation: "By grace through faith. Conditional immortality — only the saved live forever. Annihilationism — the wicked are destroyed, not eternally tormented. Pre-Advent Investigative Judgment.",
+    practices: "Sabbath worship sundown Friday to sundown Saturday. Believer's baptism by immersion. Communion (symbolic) with footwashing. Health emphasis — many are vegetarian and avoid alcohol, tobacco, coffee, tea, and pork (similar to the Word of Wisdom). Tithing. Active mission and health/education work.",
+    distinct: "Vs. LDS: Both have a founding 19th-century American prophetic figure (Joseph Smith / Ellen G. White) and dietary codes. But SDA hold sola scriptura, reject restored priesthood and temple ordinances, and embrace annihilation rather than degrees of glory."
+  },
+  jw: {
+    name: "Jehovah's Witnesses",
+    short: "Jehovah's Witnesses",
+    founded: "1870s (Watch Tower founded 1881)",
+    founder: "Charles Taze Russell",
+    adherents: "~8.7 million 'publishers'",
+    axes: {
+      "Nature of God": "One Person — Jehovah (no Trinity)",
+      "View of Jesus": "First created being; archangel Michael; not divine",
+      "Scripture Canon": "Closed — New World Translation; Governing Body teaching",
+      "Continuing Revelation": "Yes — through the Governing Body",
+      "Baptism": "Immersion of believers",
+      "Afterlife": "144,000 in heaven; faithful on paradise earth; wicked annihilated",
+      "Authority": "Watch Tower Governing Body (Warwick, NY)"
+    },
+    theology: "Non-Trinitarian. Reject the Trinity, the deity of Christ in the Trinitarian sense, the immortality of the soul, hellfire, and the cross. Jesus is the first creation of Jehovah — identified with the archangel Michael — and was resurrected as a spirit creature. The Holy Spirit is God's active force, not a person.",
+    scripture: "New World Translation of the Bible (their own translation). All teaching is mediated by the Governing Body in Warwick, NY (Watch Tower).",
+    salvation: "An 'anointed' 144,000 go to heaven to rule with Christ; the 'great crowd' of other faithful live forever on a paradise earth. No hell — the wicked are annihilated. Salvation requires field service (door-to-door preaching) and obedience to the Watch Tower.",
+    practices: "No celebration of birthdays, Christmas, Easter, or national holidays. Refuse blood transfusions and military service. Strong shunning (disfellowshipping) of those who leave. Door-to-door evangelism, Kingdom Halls (not churches), Memorial of Christ's Death (once yearly, most do not partake).",
+    distinct: "Vs. LDS: Both are 19th-century American restorationist movements that reject the Trinity, but the resemblance ends there. LDS affirm Christ's full deity and resurrection in a glorified body. JW deny both. LDS celebrate birthdays, Christmas, military service; JW prohibit them all."
+  },
+  trinitarian: {
+    name: "Trinitarian Christianity (general)",
+    short: "Trinitarians",
+    founded: "AD 325 / 381 (Council of Nicaea / Constantinople)",
+    founder: "Patristic Fathers (Athanasius, Cappadocians)",
+    adherents: "Vast majority of ~2.4 billion Christians",
+    axes: {
+      "Nature of God": "Trinity — one Being in three Persons",
+      "View of Jesus": "Divine Son and Savior",
+      "Scripture Canon": "Closed — Bible (varies by tradition)",
+      "Continuing Revelation": "No — public revelation closed",
+      "Baptism": "Varies — usually infant or believer baptism",
+      "Afterlife": "Heaven or Hell (some hold Purgatory)",
+      "Authority": "Varies — Pope, councils, or scripture"
+    },
+    theology: "One God in three co-equal, co-eternal Persons — Father, Son, and Holy Spirit — one substance (homoousios). The Son is 'begotten, not made.' Mainstream Catholics, Orthodox, and most Protestants confess this in the Nicene and Apostles' Creeds.",
+    scripture: "Varies by tradition — but all hold the Bible as authoritative. Catholics/Orthodox include Deuterocanonical books; Protestants do not.",
+    salvation: "Varies by tradition — but all hold that salvation is through Christ's atoning work, received by grace. Differences over faith/works, sacraments, predestination, and assurance.",
+    practices: "Vary widely. All baptize in the name of the Father, Son, and Holy Spirit (Matt 28:19). All confess Jesus as fully God and fully man.",
+    distinct: "Vs. LDS: Trinitarianism is the line the LDS draw. LDS affirm one Godhead but three distinct Beings — rejecting the Nicene definition as a post-apostolic creedal corruption. LDS see this as a return to the New Testament view in which Jesus prays to His Father as a separate Person."
+  },
+  unitarian: {
+    name: "Unitarianism",
+    short: "Unitarians",
+    founded: "16th century (Servetus, Socinus); modern Unitarian Universalist Assoc. 1961",
+    founder: "Various (Servetus, Socinus, Channing, Emerson)",
+    adherents: "~600,000 UU; broader Unitarian theology beyond",
+    axes: {
+      "Nature of God": "One Person (no Trinity)",
+      "View of Jesus": "Great teacher/prophet; not God Incarnate",
+      "Scripture Canon": "Bible respected; non-creedal; multiple sources",
+      "Continuing Revelation": "No formal prophetic claim",
+      "Baptism": "Optional symbolic act",
+      "Afterlife": "Varied; often this-worldly focus",
+      "Authority": "Congregational, non-creedal"
+    },
+    theology: "God is one Person, not three. Jesus is honored as a great moral teacher, prophet, or in some forms a uniquely Spirit-filled man, but NOT God Incarnate. The Holy Spirit is the influence of God, not a third Person. Modern Unitarian Universalism is non-creedal and often pluralistic — Christians, humanists, Buddhists, theists, atheists all welcome.",
+    scripture: "Bible respected but interpreted with reason. Modern UUs draw from many religious traditions — 'Six Sources' include Christian and Jewish teachings, Earth-centered traditions, humanist wisdom, etc.",
+    salvation: "Most Unitarians historically rejected vicarious atonement, original sin, eternal hell, and even the necessity of belief in Christ for salvation. Modern UUs generally affirm the worth and dignity of every person, not a doctrinal path of salvation.",
+    practices: "Sunday services with hymns, readings, sermons. No required creed. Open communion in some congregations. Strong emphasis on social justice and ethical living.",
+    distinct: "Vs. LDS: Both reject the classical Trinity, but for opposite reasons. Unitarians deny the full divinity of Christ. LDS strongly affirm Christ's full divinity as Jehovah, the literal Son of God in the flesh, the Savior of the world. LDS are decidedly NOT Unitarian."
+  },
+  jewish: {
+    name: "Judaism",
+    short: "Judaism",
+    founded: "Patriarchal era (Abraham, c. 2000 BC); rabbinic Judaism after 70 AD",
+    founder: "Abraham; Moses (Torah given c. 1300 BC)",
+    adherents: "~15 million",
+    theology: "Strict monotheism — one indivisible God (Shema: 'Hear, O Israel, the LORD our God, the LORD is One'). Reject the Trinity and the deity of Jesus. God is utterly transcendent yet personal and covenant-keeping.",
+    scripture: "Tanakh (Hebrew Bible — Torah, Prophets, Writings) plus the rabbinic Talmud (Mishnah and Gemara). Halakhah (Jewish law) governs daily life. Reform/Conservative/Orthodox/Hasidic streams differ in authority of Talmud and observance.",
+    salvation: "Less focus on personal salvation, more on covenant faithfulness in this life and the World to Come (Olam Ha-Ba). Messianic age awaited — Jews do not regard Jesus as the Messiah. Belief in resurrection (Orthodox); Reform Jews often hold a more symbolic view.",
+    practices: "Sabbath (Shabbat) sundown Friday to sundown Saturday. Kosher dietary laws (kashrut). Circumcision (brit milah) of male infants. Bar/Bat Mitzvah at 13/12. Major festivals: Passover, Shavuot, Sukkot, Rosh Hashanah, Yom Kippur, Hanukkah, Purim. Synagogue worship, Torah reading, prayer (Shacharit, Mincha, Ma'ariv).",
+    distinct: "Vs. LDS: Judaism gave Christianity (and Mormonism) its scriptures, covenant theology, and Messianic hope. LDS deeply revere Israel — the Book of Mormon is presented as the record of a branch of Israel in the Americas — and look forward to the literal gathering of Israel. But LDS affirm Jesus is the awaited Messiah; Judaism does not."
+  },
+  islam: {
+    name: "Islam",
+    short: "Islam",
+    founded: "AD 610 (revelation to Muhammad in Mecca)",
+    founder: "Prophet Muhammad",
+    adherents: "~2 billion",
+    axes: {
+      "Nature of God": "One God — Allah (strict tawhid)",
+      "View of Jesus": "Honored prophet; not divine; not crucified",
+      "Scripture Canon": "Closed — Qur'an, Hadith, Sunnah",
+      "Continuing Revelation": "Closed with Muhammad (seal of prophets)",
+      "Baptism": "Not practiced",
+      "Afterlife": "Paradise (Jannah) or Hell (Jahannam)",
+      "Authority": "Qur'an + Sunnah; scholars (ulama)"
+    },
+    theology: "Strict monotheism (tawhid). Allah is one — without partner, son, or division. Jesus (Isa) is honored as a virgin-born prophet and Messiah, but NOT divine and NOT crucified (Qur'an 4:157). Muhammad is the seal of the prophets — the final messenger.",
+    scripture: "The Qur'an as the literal word of Allah revealed to Muhammad via the angel Gabriel. The Hadith (recorded sayings/actions of Muhammad) and Sunnah (his example). The Tawrat (Torah), Zabur (Psalms), and Injil (Gospel) are honored as earlier revelations, but believed corrupted.",
+    salvation: "By submission (Islam) to Allah and obedience to His commands. The Day of Judgment weighs deeds — paradise (Jannah) or hell (Jahannam). No vicarious atonement — each soul bears its own sin. Mercy is from Allah's pleasure, not a savior's sacrifice.",
+    practices: "Five Pillars: Shahada (confession), Salat (five daily prayers facing Mecca), Zakat (almsgiving), Sawm (fasting in Ramadan), Hajj (pilgrimage to Mecca). Halal dietary laws, no alcohol or pork. Friday congregational prayer (Jumu'ah). Sunni and Shia branches.",
+    distinct: "Vs. LDS: Islam and LDS both honor a single founding prophet who received scripture by angelic visitation, and both reject the Trinity. But Islam denies Christ's divinity and atoning death; LDS affirm both. Islam closes prophecy with Muhammad; LDS hold prophecy continues today."
+  },
+  hindu: {
+    name: "Hinduism",
+    short: "Hinduism",
+    founded: "No single founder — Vedic era c. 1500 BC, with deep prehistoric roots",
+    founder: "No single founder",
+    adherents: "~1.2 billion",
+    axes: {
+      "Nature of God": "Brahman (one ultimate reality, many manifestations)",
+      "View of Jesus": "Sometimes honored as avatar/teacher; not unique Savior",
+      "Scripture Canon": "Vedas, Upanishads, Bhagavad Gita, Puranas",
+      "Continuing Revelation": "Ongoing through gurus and sages",
+      "Baptism": "Not practiced (other rites of passage)",
+      "Afterlife": "Reincarnation until moksha (liberation)",
+      "Authority": "Vedas; gurus; lineage traditions"
+    },
+    theology: "Diverse. Most schools affirm Brahman — the ultimate reality — manifested in countless deities (Vishnu, Shiva, Devi, etc.). Some schools (Advaita) are non-dual: Brahman is impersonal and all reality is one. Others (Dvaita) are dualistic and personal-theistic. Avatars (incarnations of God, especially Vishnu as Rama and Krishna) descend in times of need.",
+    scripture: "Vast: Shruti ('heard') — the four Vedas, Upanishads. Smriti ('remembered') — the epics Mahabharata (containing the Bhagavad Gita) and Ramayana, the Puranas, and Dharma Shastras. Open in practice.",
+    salvation: "Moksha — liberation from samsara (the cycle of Reincarnation) governed by Karma. Achieved through paths of knowledge (jnana), devotion (bhakti), action (karma yoga), or meditation (raja yoga). Multiple lifetimes are presumed.",
+    practices: "Puja (worship at home shrines and temples). Festivals (Diwali, Holi, Navaratri). Yoga and meditation. Pilgrimage (Varanasi, Kumbh Mela). Caste-related practices in some communities (less so in modern reform). Vegetarianism common (especially Brahmin).",
+    distinct: "Vs. LDS: Both teach a pre-mortal existence of the soul, but LDS reject reincarnation — humans live one mortal probation, then resurrect to judgment and degrees of glory. LDS affirm one God (with the Father, Son, and Holy Ghost), distinct from Hindu polytheism or non-dualism."
+  },
+  buddhist: {
+    name: "Buddhism",
+    short: "Buddhism",
+    founded: "c. 5th century BC (Siddhartha Gautama)",
+    founder: "Siddhartha Gautama — the Buddha",
+    adherents: "~520 million",
+    axes: {
+      "Nature of God": "Non-theistic (no creator God in most schools)",
+      "View of Jesus": "Not part of the tradition",
+      "Scripture Canon": "Pali Canon (Theravada); Mahayana sutras",
+      "Continuing Revelation": "Ongoing teaching through lineages",
+      "Baptism": "Not practiced",
+      "Afterlife": "Rebirth until Nirvana (liberation)",
+      "Authority": "The Buddha, the Dharma, the Sangha"
+    },
+    theology: "Non-theistic in most traditions — no creator God. The Buddha was a human teacher who attained enlightenment. Mahayana traditions add cosmic Buddhas and bodhisattvas. Theravada is more austere and atheistic.",
+    scripture: "Theravada: Pali Canon (Tripitaka — 'Three Baskets'). Mahayana: additional sutras (Lotus Sutra, Heart Sutra, etc.). Vajrayana (Tibetan): tantras and oral lineages.",
+    salvation: "Nirvana — the extinction of craving, ignorance, and the cycle of rebirth — achieved by following the Four Noble Truths and the Eightfold Path. Karma drives rebirth across lives. Mahayana adds the bodhisattva ideal — postponing one's own nirvana to liberate others.",
+    practices: "Meditation (vipassana, zazen, etc.). Five Precepts (no killing, stealing, sexual misconduct, lying, intoxicants). Sangha (community of monks/nuns). Pilgrimage (Bodh Gaya, Lumbini). Offerings to the Buddha (not as a god but as honor). Vegetarian in many lineages.",
+    distinct: "Vs. LDS: LDS and Buddhism both emphasize self-mastery, mental discipline, and compassion. But LDS center on a personal Creator God and a Savior whose Atonement is essential — while Buddhism teaches liberation through one's own effort and insight, without a saving God."
+  },
+  sikh: {
+    name: "Sikhism",
+    short: "Sikhism",
+    founded: "15th century AD (Guru Nanak, b. 1469)",
+    founder: "Guru Nanak (1469–1539) and the nine succeeding Gurus",
+    adherents: "~30 million",
+    axes: {
+      "Nature of God": "One formless God (Ik Onkar)",
+      "View of Jesus": "Not part of the tradition",
+      "Scripture Canon": "Guru Granth Sahib (eternal living Guru)",
+      "Continuing Revelation": "Closed with the tenth Guru",
+      "Baptism": "Amrit ceremony (initiation into Khalsa)",
+      "Afterlife": "Reincarnation until union with God",
+      "Authority": "Guru Granth Sahib; Khalsa community"
+    },
+    theology: "Strict monotheism — Ik Onkar ('One God'). God is formless, all-pervading, beyond image. Reject idol worship and caste. The ten Gurus are inspired teachers, not divine; after the tenth, the Guru Granth Sahib (scripture) is the eternal Guru.",
+    scripture: "Guru Granth Sahib — compiled hymns of the Gurus and other saints. Regarded as the living, eternal Guru.",
+    salvation: "Liberation from samsara (cycle of rebirth) by remembering God's name (Naam), honest labor (Kirat Karni), and sharing with others (Vand Chakna). Realization through the Guru's grace.",
+    practices: "Five Ks (for initiated Khalsa Sikhs): Kesh (uncut hair, often under a turban), Kangha (comb), Kara (steel bracelet), Kachera (cotton undergarment), Kirpan (small ceremonial sword). Gurdwara worship, langar (free communal meal — anyone may eat). No alcohol, tobacco, or meat from ritually slaughtered animals.",
+    distinct: "Vs. LDS: Both affirm one God, honor a founding prophet/Guru, and emphasize ethical living, community service, and uncreated divine names. But Sikhism accepts reincarnation and rejects Christ as a savior. LDS center on Christ's Atonement and one mortal probation."
+  },
+  bahai: {
+    name: "Bahá'í Faith",
+    short: "Bahá'í",
+    founded: "1844 (the Báb) / 1863 (Bahá'u'lláh's declaration)",
+    founder: "Bahá'u'lláh (1817–1892)",
+    adherents: "~5–8 million",
+    axes: {
+      "Nature of God": "One unknowable God",
+      "View of Jesus": "One of many Manifestations of God",
+      "Scripture Canon": "Bahá'u'lláh's writings + earlier scriptures",
+      "Continuing Revelation": "Yes — progressive Manifestations",
+      "Baptism": "Not practiced",
+      "Afterlife": "Spiritual progress in spiritual realms",
+      "Authority": "Universal House of Justice (Haifa)"
+    },
+    theology: "Strict monotheism. God is unknowable in essence but reveals Himself through a series of Manifestations — Abraham, Moses, Krishna, Buddha, Zoroaster, Jesus, Muhammad, the Báb, and Bahá'u'lláh — each suited to their age (Progressive Revelation). The unity of God, unity of religion, and unity of humanity are central.",
+    scripture: "The writings of Bahá'u'lláh (Kitab-i-Aqdas, Kitab-i-Iqan, etc.), the Báb, and 'Abdu'l-Bahá. Earlier scriptures honored.",
+    salvation: "Spiritual progress through knowing and loving God and serving humanity. Soul continues in spiritual realms after death — no hell as a place; hell is distance from God.",
+    practices: "Daily obligatory prayer. Fast (sunrise to sunset for 19 days each March). 19-day Feast. Pilgrimage to Haifa, Israel. No clergy — elected local and national Spiritual Assemblies and the Universal House of Justice in Haifa. No alcohol, no drugs. Strong emphasis on racial unity, women's equality, and world peace.",
+    distinct: "Vs. LDS: Both teach progressive revelation, but Bahá'ís hold Bahá'u'lláh as the latest (and for this age, the supreme) Manifestation. LDS affirm Jesus Christ as the unique and central Savior of all mankind; Bahá'u'lláh is not viewed by LDS as a prophet of God."
+  },
+  united_methodist: {
+    name: "United Methodist Church",
+    short: "United Methodist (UMC)",
+    founded: "1968 (merger of Methodist Church and Evangelical United Brethren)",
+    founder: "Trace to John Wesley; UMC organized 1968",
+    adherents: "~12 million globally",
+    axes: {
+      "Nature of God": "Trinity — one Being in three Persons",
+      "View of Jesus": "Divine Son and Savior",
+      "Scripture Canon": "Closed — Bible primary (Wesleyan Quadrilateral)",
+      "Continuing Revelation": "No — Bible is final authority",
+      "Baptism": "Infant or believer baptism by various modes",
+      "Afterlife": "Heaven or Hell",
+      "Authority": "Council of Bishops; General Conference"
+    },
+    theology: "Trinitarian, Arminian-Wesleyan. Affirms the Apostles' and Nicene Creeds. Three-fold grace: prevenient (before conversion), justifying, and Sanctification (toward Christian perfection). The largest mainline Methodist body in the U.S.",
+    scripture: "Bible as primary authority, balanced by the Wesleyan Quadrilateral: Scripture, Tradition, Reason, Experience.",
+    salvation: "Saved by Grace through faith. Rejects unconditional Predestination. Salvation can be lost through persistent unbelief. Strong emphasis on sanctification and social holiness.",
+    practices: "Two sacraments: Baptism (infant or believer, any mode) and Eucharist (open table, monthly). Connectional polity with bishops, annual conferences, and the global General Conference. Ordained elders and deacons (men and women).",
+    distinct: "Vs. LDS: Shares emphasis on holiness, repentance, and transformation. UMC accepts the historic creeds and closed canon; LDS reject both, holding to a Restoration with continuing revelation and additional scripture."
+  },
+  presbyterian: {
+    name: "Presbyterian Church",
+    short: "Presbyterian",
+    founded: "16th century (Calvin, Knox)",
+    founder: "John Calvin (theology), John Knox (Scotland)",
+    adherents: "~75 million (Reformed/Presbyterian globally)",
+    axes: {
+      "Nature of God": "Trinity — one Being in three Persons",
+      "View of Jesus": "Divine Son and Savior",
+      "Scripture Canon": "Closed — Bible alone (sola scriptura)",
+      "Continuing Revelation": "No — Bible is sufficient",
+      "Baptism": "Infant or believer; sprinkling or pouring",
+      "Afterlife": "Heaven or Hell (predestined)",
+      "Authority": "Elders (sessions, presbyteries, general assembly)"
+    },
+    theology: "Trinitarian, Reformed (Calvinism). Holds the Westminster Confession of Faith and Catechisms. Covenant theology, TULIP soteriology, and the absolute sovereignty of God in salvation.",
+    scripture: "Sola Scriptura. Bible (Protestant 66-book canon) as the sole infallible rule. Westminster Confession is a faithful subordinate standard.",
+    salvation: "Saved by Grace alone, through faith alone — but grace is irresistible to the elect, who were chosen unconditionally before the foundation of the world. Heaven for the elect; hell for the reprobate.",
+    practices: "Two sacraments: Baptism (typically infant, by sprinkling) and the Lord's Supper (spiritual presence — Calvin's view, between Catholic real presence and Baptist memorial). Governed by elders (presbyters) at session, presbytery, and general assembly levels.",
+    distinct: "Vs. LDS: Presbyterians hold strict predestination and total depravity. LDS affirm Free Agency / Moral Agency and the freedom to choose Christ — every soul, in pre-mortal council, chose to follow Heavenly Father's plan."
+  },
+  episcopal: {
+    name: "Episcopal Church (Anglican Communion)",
+    short: "Episcopal / Anglican",
+    founded: "1534 (Church of England); Episcopal Church organized 1789",
+    founder: "Henry VIII; Thomas Cranmer; reorganized after American Revolution",
+    adherents: "~85 million Anglicans worldwide; ~1.6 million U.S. Episcopalians",
+    axes: {
+      "Nature of God": "Trinity — one Being in three Persons",
+      "View of Jesus": "Divine Son and Savior",
+      "Scripture Canon": "Closed — Bible (with Apocrypha read for example of life)",
+      "Continuing Revelation": "No — but reason, tradition, and experience inform",
+      "Baptism": "Infant baptism by pouring or sprinkling",
+      "Afterlife": "Heaven or Hell",
+      "Authority": "Bishops in apostolic succession; Book of Common Prayer"
+    },
+    theology: "Trinitarian. Anglican via media — the 'middle way' between Catholic and Reformed. Affirms the Apostles' and Nicene Creeds and the 39 Articles. Three-legged stool of Scripture, Tradition, and Reason. Sacramental and liturgical.",
+    scripture: "Bible (with Apocrypha read for example of life, not for doctrine). The Book of Common Prayer governs worship. Wide latitude in theological interpretation — from Anglo-Catholic to evangelical.",
+    salvation: "Saved by Grace through faith. Sacramental life of the Church nourishes salvation. Heaven and Hell; generally rejects formal Purgatory but allows prayers for the dead.",
+    practices: "Two 'great sacraments' (Baptism, Eucharist) plus five 'sacramental rites' (Confirmation, ordination, marriage, reconciliation, anointing). Liturgical Eucharist weekly. Threefold ministry: bishops, priests, deacons (women in many provinces). Liturgical calendar, vestments, incense in higher churches.",
+    distinct: "Vs. LDS: Both have a threefold priesthood and emphasize ordinances. Anglicans claim apostolic succession through Canterbury; LDS claim restored priesthood through Joseph Smith. No temple ordinances, eternal sealings, or open canon."
+  },
+  evangelical: {
+    name: "Evangelical Christianity",
+    short: "Evangelical",
+    founded: "18th-century Awakenings; modern shape mid-20th century",
+    founder: "Various (Wesley, Whitefield, Edwards; modern: Graham, Stott)",
+    adherents: "~600 million globally",
+    axes: {
+      "Nature of God": "Trinity — one Being in three Persons",
+      "View of Jesus": "Divine Son and Savior",
+      "Scripture Canon": "Closed — Bible alone (often held as inerrant)",
+      "Continuing Revelation": "Mostly no (cessationist); charismatics affirm gifts",
+      "Baptism": "Believer's baptism (most); some infant",
+      "Afterlife": "Heaven or Hell",
+      "Authority": "Scripture; local pastors; conscience"
+    },
+    theology: "Trinitarian Protestant cross-denominational movement defined by the Bebbington Quadrilateral: biblicism, crucicentrism (the cross as central), conversionism (Born Again), and activism (evangelism, missions). Spans Baptists, Pentecostals, Reformed, Wesleyans, and non-denominational.",
+    scripture: "Sola Scriptura. Bible as God's inspired Word — most evangelicals hold to inerrancy. Personal Bible reading is core. The believer interprets under the Spirit's guidance.",
+    salvation: "Saved by Grace through faith alone — typically expressed as a personal decision for Christ (the 'sinner's prayer'). Born Again as a definite conversion experience. Heaven and Hell. Most affirm eternal security or perseverance.",
+    practices: "Believer's baptism (typically by immersion). Communion as symbolic memorial. Contemporary or traditional worship. Strong emphasis on preaching, personal devotions, small groups, and missions. Often para-church organizations (Cru, Young Life, InterVarsity).",
+    distinct: "Vs. LDS: Both stress personal conversion and a real relationship with Christ. But evangelicals reject continuing revelation, additional scripture, temples, and the Godhead view. Most evangelicals regard LDS as a separate religion from creedal Christianity."
+  },
+  assemblies_of_god: {
+    name: "Assemblies of God",
+    short: "Assemblies of God",
+    founded: "1914 (Hot Springs, Arkansas)",
+    founder: "Founding council of 1914 (E.N. Bell, J. Roswell Flower)",
+    adherents: "~70 million globally",
+    axes: {
+      "Nature of God": "Trinity — one Being in three Persons",
+      "View of Jesus": "Divine Son and Savior",
+      "Scripture Canon": "Closed — Bible alone (inerrant)",
+      "Continuing Revelation": "Charismatic gifts to individuals (not binding scripture)",
+      "Baptism": "Immersion of believers",
+      "Afterlife": "Heaven or Hell",
+      "Authority": "General Council (Springfield, MO)"
+    },
+    theology: "Trinitarian, classical Pentecostal. Affirms 16 Fundamental Truths: Spirit Baptism evidenced by Speaking in Tongues, divine healing, premillennial return of Christ, eternal punishment of the lost. Largest worldwide Pentecostal denomination.",
+    scripture: "Sola Scriptura. Bible as inerrant Word of God. Strong emphasis on ongoing spiritual gifts and the prophetic voice today.",
+    salvation: "Saved by Grace through faith — Born Again. Subsequent Baptism in the Holy Spirit evidenced by tongues. Arminian — salvation can be forfeited through persistent unbelief.",
+    practices: "Believer's baptism by immersion. Communion (symbolic). Spirit-led worship — singing, prophecy, healing, tongues. Strong missions emphasis (~370,000 churches in 150+ countries). Conservative on morality, alcohol, marriage.",
+    distinct: "Vs. LDS: Both affirm spiritual gifts. AG views these as charismatic gifts to individuals; LDS hold ongoing revelation flows through living apostles and prophets as binding direction for the whole Church."
+  },
+  cogic: {
+    name: "Church of God in Christ",
+    short: "COGIC",
+    founded: "1897 (formally chartered)",
+    founder: "Bishop Charles Harrison Mason",
+    adherents: "~6.5 million",
+    axes: {
+      "Nature of God": "Trinity — one Being in three Persons",
+      "View of Jesus": "Divine Son and Savior",
+      "Scripture Canon": "Closed — Bible alone (inerrant)",
+      "Continuing Revelation": "Charismatic gifts (not binding scripture)",
+      "Baptism": "Immersion of believers",
+      "Afterlife": "Heaven or Hell",
+      "Authority": "General Assembly; Presiding Bishop"
+    },
+    theology: "Trinitarian, Pentecostal-Holiness. Bishop Mason received Spirit baptism at the 1907 Azusa Street Revival. Emphasizes the 'three works of grace': justification (conversion), sanctification (a second definite work), and Spirit Baptism evidenced by tongues. Largest historically Black Pentecostal denomination in the U.S.",
+    scripture: "Sola Scriptura. Bible as inerrant. Strong preaching tradition, rooted in African American gospel and biblical exposition.",
+    salvation: "Saved by Grace through faith. Sanctification as a second work. Spirit Baptism. Holiness lived out in personal conduct. Arminian — salvation can be lost.",
+    practices: "Believer's baptism by immersion. Communion. Footwashing in some congregations. Spirit-led worship with shouting, dancing, gospel music, tongues, prophecy, healing. Conservative dress and moral standards. Annual Holy Convocation.",
+    distinct: "Vs. LDS: Both emerged in America with a strong sense of restored Spirit-filled worship. COGIC remains within Pentecostal-Holiness Protestantism. LDS hold a separate priesthood lineage and temple ordinances absent in Pentecostalism."
+  },
+  nondenominational: {
+    name: "Non-denominational Christianity",
+    short: "Non-denominational",
+    founded: "Modern (mid-20th century onward; megachurch boom from 1970s)",
+    founder: "Various (no single founder)",
+    adherents: "~80 million in U.S.; rapidly growing globally",
+    axes: {
+      "Nature of God": "Trinity — one Being in three Persons",
+      "View of Jesus": "Divine Son and Savior",
+      "Scripture Canon": "Closed — Bible alone",
+      "Continuing Revelation": "Varies (cessationist to charismatic)",
+      "Baptism": "Believer's baptism by immersion",
+      "Afterlife": "Heaven or Hell",
+      "Authority": "Local pastor; elder board; scripture"
+    },
+    theology: "Trinitarian, broadly evangelical, congregationally independent. No denominational hierarchy. Doctrine varies — most are loosely Baptist in baptism, Arminian in soteriology, with charismatic or cessationist variations.",
+    scripture: "Sola Scriptura. Bible as God's inspired Word. Expository preaching often replaces creedal liturgy.",
+    salvation: "Saved by Grace through faith — Born Again by personal decision. Heaven and Hell. Most affirm eternal security.",
+    practices: "Believer's baptism by immersion. Communion (symbolic, frequency varies). Contemporary worship — bands, screens, casual dress. Small groups, life groups. Often led by a senior pastor with an elder board. America's fastest-growing Christian category.",
+    distinct: "Vs. LDS: Both are American-grown traditions emphasizing personal relationship with Christ. But non-denominational Christianity holds the closed canon, rejects priesthood succession, prophets, and additional scripture, and views salvation as decisional rather than covenantal."
+  },
+  calvinist: {
+    name: "Calvinism / Reformed Theology",
+    short: "Calvinist / Reformed",
+    founded: "16th century (John Calvin, 1509–1564)",
+    founder: "John Calvin",
+    adherents: "~75 million in Reformed churches; influences far more",
+    axes: {
+      "Nature of God": "Trinity — sovereign over all things",
+      "View of Jesus": "Divine Son and Savior; atonement limited to the elect",
+      "Scripture Canon": "Closed — Bible alone (sola scriptura)",
+      "Continuing Revelation": "No — Bible is sufficient",
+      "Baptism": "Infant baptism (paedobaptist); some Reformed Baptists",
+      "Afterlife": "Heaven for the elect; Hell for the reprobate",
+      "Authority": "Scripture; Reformed confessions (Westminster, Belgic, Heidelberg)"
+    },
+    theology: "Trinitarian theological tradition emphasizing the absolute sovereignty of God in all things, especially salvation. Defined by TULIP: Total Depravity, Unconditional Election (Predestination), Limited Atonement, Irresistible Grace, Perseverance of the Saints. Held by Presbyterians, Reformed, many Baptists.",
+    scripture: "Sola Scriptura. Bible as the supreme rule. Confessions (Westminster, Belgic, Heidelberg, Canons of Dort) are faithful subordinate standards.",
+    salvation: "Saved by Grace alone — and grace is irresistible. God elected specific individuals to salvation before the foundation of the world, independent of foreseen merit. Christ's atonement is effectual only for the elect. The elect cannot fall away.",
+    practices: "Varies by denomination — most practice infant baptism by pouring, the Lord's Supper as spiritual presence, and elder-led church government. High view of preaching the Word.",
+    distinct: "Vs. LDS: This is the sharpest theological contrast. Calvinism teaches God elects specific souls to be saved regardless of choice; LDS teach all spirits chose to come to earth in the pre-mortal council and retain full Free Agency / Moral Agency. Calvinist limited atonement vs. LDS universal atonement for all who ever lived."
+  },
+  arminian: {
+    name: "Arminianism (theological tradition)",
+    short: "Arminian",
+    founded: "1610 (Five Articles of Remonstrance, after Jacobus Arminius, 1560–1609)",
+    founder: "Jacobus Arminius",
+    adherents: "Held by Methodists, most Baptists, Pentecostals, Assemblies of God, Nazarenes, Free Will Baptists, etc.",
+    axes: {
+      "Nature of God": "Trinity — one Being in three Persons",
+      "View of Jesus": "Divine Son and Savior; universal atonement",
+      "Scripture Canon": "Closed — Bible alone",
+      "Continuing Revelation": "Varies — generally no, but openness to Spirit",
+      "Baptism": "Varies — infant or believer",
+      "Afterlife": "Heaven or Hell",
+      "Authority": "Scripture; varies by denomination"
+    },
+    theology: "Trinitarian Protestant tradition rejecting strict Calvinism. The Five Articles of Remonstrance (1610) affirm: conditional election (based on foreseen faith), universal atonement, prevenient grace enabling free response, resistible grace, and the possibility of falling from grace.",
+    scripture: "Sola Scriptura. Bible read as a universal call to all people.",
+    salvation: "Saved by Grace through faith — but grace is resistible. God desires all to be saved; election is conditional on foreseen faith. Christ died for all, though benefit is applied to believers. Salvation can be lost through unbelief.",
+    practices: "Varies widely — Wesleyans/Methodists, most Baptists, Pentecostals, Holiness churches, and Nazarenes are broadly Arminian.",
+    distinct: "Vs. LDS: Closer to LDS than Calvinism on Free Agency / Moral Agency and universal access to atonement. But Arminians still hold the Trinity, closed canon, no restoration, and salvation is a one-time pardon rather than a covenant path culminating in Exaltation."
+  },
+  anabaptist: {
+    name: "Anabaptist (Mennonite, Amish, Hutterite, Brethren)",
+    short: "Anabaptist",
+    founded: "1525 (Zürich — Swiss Brethren first rebaptized as adults)",
+    founder: "Conrad Grebel, Felix Manz, Menno Simons (Mennonites), Jakob Hutter (Hutterites)",
+    adherents: "~4 million globally",
+    axes: {
+      "Nature of God": "Trinity — one Being in three Persons",
+      "View of Jesus": "Divine Son and Savior; nonviolent example",
+      "Scripture Canon": "Closed — Bible alone (strong NT emphasis)",
+      "Continuing Revelation": "No — Bible is sufficient; community discernment",
+      "Baptism": "Believer's baptism (origin of the name 'Anabaptist')",
+      "Afterlife": "Heaven or Hell",
+      "Authority": "Local congregation; community discernment"
+    },
+    theology: "Trinitarian, Radical Reformation. Began 1525 in Zürich when Conrad Grebel and others rebaptized as adults, rejecting both Catholic and Reformed practice. Core convictions: believer's baptism, nonviolence (pacifism), separation of church and state, simple lifestyle, and discipleship as the central Christian act.",
+    scripture: "Sola Scriptura with a strong New Testament focus — particularly the Sermon on the Mount. Read together in community.",
+    salvation: "Saved by Grace through faith, expressed in discipleship — following Jesus's pattern of nonviolence, simplicity, and service. Heaven and Hell.",
+    practices: "Believer's baptism. Communion (symbolic memorial). Footwashing. Nonresistance / pacifism — conscientious objection to war. Plain dress in some groups (Amish, conservative Mennonites). Community of goods (Hutterites). Strong emphasis on the gathered, voluntary church.",
+    distinct: "Vs. LDS: Both reject infant baptism, hold believer's baptism is essential, and emphasize discipleship and community. But Anabaptists reject continuing revelation, prophets, and additional scripture, and many practice strict pacifism — LDS hold a more standard Christian view of just defense."
+  }
+};
+
+// =============================
+// RENDERING
+// =============================
+function renderReligionCard(key) {
+  const r = religions[key];
+  if (!r) return '<div class="empty">Select a tradition to compare.</div>';
+  const cls = r.isLDS ? 'religion-card lds-card' : 'religion-card';
+  const distinct = r.distinct ? `<div class="lds-distinct"><strong>LDS contrast:</strong> ${markupTerms(r.distinct)}</div>` : '';
+  return `
+    <div class="${cls}">
+      <div class="card-header">
+        <h2 class="religion-name">${r.name}</h2>
+        <div class="religion-meta">
+          <span><strong>Founded:</strong> ${r.founded}</span>
+          <span><strong>Founder:</strong> ${r.founder}</span>
+          <span><strong>Adherents:</strong> ${r.adherents}</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="category">
+          <h3>Core Theology</h3>
+          <p>${markupTerms(r.theology)}</p>
+        </div>
+        <div class="category">
+          <h3>Scripture &amp; Authority</h3>
+          <p>${markupTerms(r.scripture)}</p>
+        </div>
+        <div class="category">
+          <h3>Salvation &amp; Afterlife</h3>
+          <p>${markupTerms(r.salvation)}</p>
+        </div>
+        <div class="category">
+          <h3>Practices &amp; Ordinances</h3>
+          <p>${markupTerms(r.practices)}</p>
+        </div>
+        ${distinct}
+      </div>
+    </div>
+  `;
+}
+
+// =============================
+// CONTROLS + SUMMARY
+// =============================
+const leftSelect = document.getElementById('left-select');
+const rightSelect = document.getElementById('right-select');
+const topicSelect = document.getElementById('topic-select');
+const ldsCheckbox = document.getElementById('lds-mode');
+const controlsEl = document.querySelector('.controls');
+const comparison = document.getElementById('comparison');
+const summaryBox = document.getElementById('summary-box');
+const homeBtn = document.getElementById('home-btn');
+const themeBtn = document.getElementById('theme-btn');
+const themeIcon = document.getElementById('theme-icon');
+const themeLabel = document.getElementById('theme-label');
+
+const TOPIC_DESCRIPTIONS = {
+  "Nature of God": "How each tradition understands the being and identity of God.",
+  "View of Jesus": "Whether Jesus is divine, prophetic, or simply human — and what role He plays in salvation.",
+  "Scripture Canon": "What writings are accepted as authoritative, and whether the canon is open or closed.",
+  "Continuing Revelation": "Whether God still speaks through living prophets, charismatic gifts, or only the closed Bible.",
+  "Baptism": "Who is baptized, by what mode, and at what age — or whether baptism is practiced at all.",
+  "Afterlife": "What each tradition teaches about life after death — heaven, hell, paradise, rebirth, or annihilation.",
+  "Authority": "Where final religious authority rests — in a prophet, a pope, a council, scripture alone, or a community."
+};
+
+const COMPARE_AXES = [
+  "Nature of God",
+  "View of Jesus",
+  "Scripture Canon",
+  "Continuing Revelation",
+  "Baptism",
+  "Afterlife",
+  "Authority"
+];
+
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function populateSelects() {
+  const keys = Object.keys(religions);
+  [leftSelect, rightSelect].forEach(sel => {
+    sel.innerHTML = keys.map(k => `<option value="${k}">${religions[k].name}</option>`).join('');
+  });
+  leftSelect.value = 'lds';
+  rightSelect.value = 'catholic';
+}
+
+function populateTopicSelect() {
+  const opts = ['<option value="">Side-by-side (off)</option>']
+    .concat(COMPARE_AXES.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`));
+  topicSelect.innerHTML = opts.join('');
+  topicSelect.value = '';
+}
+
+function renderTopicView(axis) {
+  summaryBox.innerHTML = `
+    <div class="topic-banner">
+      <div class="topic-banner-head">
+        <h2>By Topic: ${escapeHtml(axis)}</h2>
+        <div class="sub">${escapeHtml(TOPIC_DESCRIPTIONS[axis] || '')}</div>
+      </div>
+    </div>`;
+
+  // LDS first, then the rest in declaration order
+  const orderedKeys = ['lds'].concat(Object.keys(religions).filter(k => k !== 'lds'));
+  const cards = orderedKeys.map(k => {
+    const r = religions[k];
+    if (!r) return '';
+    const value = (r.axes && r.axes[axis]) || '—';
+    const cls = r.isLDS ? 'topic-card lds-card' : 'topic-card';
+    return `
+      <div class="${cls}">
+        <div class="t-name">${escapeHtml(r.name)}</div>
+        <div class="t-meta">${escapeHtml(r.founded || '')}${r.adherents ? ' · ' + escapeHtml(r.adherents) : ''}</div>
+        <div class="t-axis">${escapeHtml(axis)}</div>
+        <div class="t-value">${markupTerms(escapeHtml(value))}</div>
+      </div>`;
+  }).join('');
+
+  comparison.className = 'comparison-grid topic-grid';
+  comparison.innerHTML = cards;
+}
+
+function renderSummary(keys) {
+  const traditions = keys.map(k => religions[k]).filter(r => r && r.axes);
+  if (traditions.length < 2) { summaryBox.innerHTML = ''; return; }
+
+  const agree = [];
+  const differ = [];
+  COMPARE_AXES.forEach(axis => {
+    const values = traditions.map(t => (t.axes && t.axes[axis]) || '—');
+    const allSame = values.every(v => v === values[0]);
+    if (allSame && values[0] !== '—') {
+      agree.push({ axis, value: values[0] });
+    } else {
+      differ.push({ axis, values });
+    }
+  });
+
+  const names = traditions.map(t => t.short || t.name);
+  const namesText = names.length === 2
+    ? `${names[0]} & ${names[1]}`
+    : `${names.slice(0, -1).join(', ')} & ${names[names.length - 1]}`;
+
+  let html = `
+    <div class="summary-box">
+      <div class="summary-header">
+        <h2>At-a-Glance: ${escapeHtml(namesText)}</h2>
+        <div class="summary-sub">A quick map of where these traditions line up — and where they part ways.</div>
+      </div>
+      <div class="summary-body">`;
+
+  if (agree.length) {
+    html += `
+      <div class="summary-section agree">
+        <div class="summary-section-title">Where they agree</div>`;
+    agree.forEach(item => {
+      html += `<div class="summary-row"><strong>${escapeHtml(item.axis)}:</strong> ${escapeHtml(item.value)}</div>`;
+    });
+    html += `</div>`;
+  }
+
+  if (differ.length) {
+    html += `
+      <div class="summary-section differ">
+        <div class="summary-section-title">Where they differ</div>`;
+    differ.forEach(item => {
+      const rows = item.values.map((v, i) =>
+        `<div class="av"><span class="av-name">${escapeHtml(names[i])}:</span><span>${escapeHtml(v)}</span></div>`
+      ).join('');
+      html += `<div class="summary-row"><strong>${escapeHtml(item.axis)}</strong><div class="axis-values">${rows}</div></div>`;
+    });
+    html += `</div>`;
+  }
+
+  if (!agree.length && !differ.length) {
+    html += `<div class="summary-section"><div class="summary-row">No comparison data available.</div></div>`;
+  }
+
+  html += `</div></div>`;
+  summaryBox.innerHTML = html;
+}
+
+function render() {
+  const topic = topicSelect.value;
+  if (topic) {
+    controlsEl.classList.add('topic-mode');
+    leftSelect.disabled = true;
+    rightSelect.disabled = true;
+    ldsCheckbox.disabled = true;
+    renderTopicView(topic);
+    return;
+  }
+  controlsEl.classList.remove('topic-mode');
+  leftSelect.disabled = false;
+  rightSelect.disabled = false;
+  ldsCheckbox.disabled = false;
+
+  let keys;
+  if (ldsCheckbox.checked) {
+    comparison.className = 'comparison-grid three-col';
+    const left = leftSelect.value === 'lds' ? 'catholic' : leftSelect.value;
+    const right = rightSelect.value === 'lds' ? 'baptist' : rightSelect.value;
+    keys = ['lds', left, right];
+  } else {
+    comparison.className = 'comparison-grid';
+    keys = [leftSelect.value, rightSelect.value];
+  }
+  renderSummary(keys);
+  comparison.innerHTML = keys.map(renderReligionCard).join('');
+}
+
+function syncControlsForLDSMode() {
+  if (ldsCheckbox.checked) {
+    [leftSelect, rightSelect].forEach(sel => {
+      const current = sel.value;
+      const keys = Object.keys(religions).filter(k => k !== 'lds');
+      sel.innerHTML = keys.map(k => `<option value="${k}">${religions[k].name}</option>`).join('');
+      if (keys.includes(current)) sel.value = current;
+      else sel.value = sel === leftSelect ? 'catholic' : 'baptist';
+    });
+  } else {
+    populateSelects();
+  }
+}
+
+populateSelects();
+populateTopicSelect();
+render();
+
+leftSelect.addEventListener('change', render);
+rightSelect.addEventListener('change', render);
+topicSelect.addEventListener('change', render);
+ldsCheckbox.addEventListener('change', () => {
+  syncControlsForLDSMode();
+  render();
+});
+
+// =============================
+// HOME BUTTON
+// =============================
+homeBtn.addEventListener('click', () => {
+  topicSelect.value = '';
+  ldsCheckbox.checked = false;
+  syncControlsForLDSMode();
+  leftSelect.value = 'lds';
+  rightSelect.value = 'catholic';
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// =============================
+// DARK MODE
+// =============================
+const SUN_ICON = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+const MOON_ICON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+
+function applyTheme(theme) {
+  if (theme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    themeIcon.innerHTML = SUN_ICON;
+    themeLabel.textContent = 'Light';
+    themeBtn.setAttribute('title', 'Switch to light mode');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    themeIcon.innerHTML = MOON_ICON;
+    themeLabel.textContent = 'Dark';
+    themeBtn.setAttribute('title', 'Switch to dark mode');
+  }
+}
+
+let savedTheme = null;
+try { savedTheme = localStorage.getItem('religion-comparison-theme'); } catch (e) {}
+if (savedTheme === 'dark' || savedTheme === 'light') {
+  applyTheme(savedTheme);
+} else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+  applyTheme('dark');
+} else {
+  applyTheme('light');
+}
+
+themeBtn.addEventListener('click', () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const next = isDark ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('religion-comparison-theme', next); } catch (e) {}
+});
+
+// =============================
+// TOOLTIP (hover on desktop, tap on touch)
+// =============================
+const tooltip = document.getElementById('glossary-tooltip');
+const MARGIN = 12;
+const GAP = 10;
+
+const isTouchDevice = (window.matchMedia && (
+  window.matchMedia('(hover: none)').matches ||
+  window.matchMedia('(pointer: coarse)').matches
+)) || ('ontouchstart' in window);
+
+if (isTouchDevice) {
+  document.body.classList.add('touch-mode');
+}
+
+let activeTerm = null;
+
+function showTooltip(termEl) {
+  const def = termEl.getAttribute('data-def');
+  if (!def) return;
+  activeTerm = termEl;
+  let html = def;
+  if (isTouchDevice) {
+    html += '<div class="tooltip-close">Tap anywhere to close</div>';
+  }
+  tooltip.innerHTML = html;
+  tooltip.classList.add('visible');
+  tooltip.setAttribute('aria-hidden', 'false');
+  positionTooltip(termEl);
+}
+
+function positionTooltip(termEl) {
+  const rect = termEl.getBoundingClientRect();
+  const tipRect = tooltip.getBoundingClientRect();
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+
+  const termCenter = rect.left + rect.width / 2;
+  let left = termCenter - tipRect.width / 2;
+  left = Math.max(MARGIN, Math.min(left, vw - tipRect.width - MARGIN));
+
+  const spaceAbove = rect.top;
+  const spaceBelow = vh - rect.bottom;
+  let top;
+  let placeAbove = spaceAbove >= tipRect.height + GAP + MARGIN;
+  if (!placeAbove && spaceBelow >= tipRect.height + GAP + MARGIN) {
+    placeAbove = false;
+  } else if (!placeAbove && spaceBelow < spaceAbove) {
+    placeAbove = true;
+  }
+
+  if (placeAbove) {
+    top = rect.top - tipRect.height - GAP;
+    tooltip.classList.add('above');
+    tooltip.classList.remove('below');
+  } else {
+    top = rect.bottom + GAP;
+    tooltip.classList.add('below');
+    tooltip.classList.remove('above');
+  }
+  top = Math.max(MARGIN, Math.min(top, vh - tipRect.height - MARGIN));
+
+  const arrowX = Math.max(12, Math.min(termCenter - left, tipRect.width - 12));
+  tooltip.style.setProperty('--arrow-x', arrowX + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+
+function hideTooltip() {
+  tooltip.classList.remove('visible');
+  tooltip.setAttribute('aria-hidden', 'true');
+  activeTerm = null;
+}
+
+// Desktop hover
+document.addEventListener('mouseover', (e) => {
+  if (isTouchDevice) return;
+  const t = e.target.closest('.term');
+  if (t) showTooltip(t);
+});
+document.addEventListener('mouseout', (e) => {
+  if (isTouchDevice) return;
+  const t = e.target.closest('.term');
+  if (t) hideTooltip();
+});
+
+// Keyboard focus (both modes)
+document.addEventListener('focusin', (e) => {
+  const t = e.target.closest('.term');
+  if (t) showTooltip(t);
+});
+document.addEventListener('focusout', (e) => {
+  const t = e.target.closest('.term');
+  if (t && !isTouchDevice) hideTooltip();
+});
+
+// Tap-to-toggle (works on all devices; primary path on touch)
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('.term');
+  if (t) {
+    e.preventDefault();
+    if (activeTerm === t) {
+      hideTooltip();
+    } else {
+      showTooltip(t);
+    }
+    return;
+  }
+  // Click outside an open tooltip dismisses it
+  if (activeTerm && !e.target.closest('#glossary-tooltip')) {
+    hideTooltip();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && activeTerm) hideTooltip();
+});
+
+window.addEventListener('scroll', hideTooltip, true);
+window.addEventListener('resize', hideTooltip);
+</script>
+</body>
+</html>

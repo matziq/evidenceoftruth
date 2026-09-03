@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Evidences of the True Church: Latter-day Saint study resources organized by topic.">
+  <title>Evidences of the True Church</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --cp-bg: #f7f4ef;
+      --cp-bg-elevated: #fcfbf8;
+      --cp-surface: #ffffff;
+      --cp-surface-soft: #f5f5f5;
+      --cp-border: #dedede;
+      --cp-border-strong: #919191;
+      --cp-text: #242424;
+      --cp-text-muted: #5c5c5c;
+      --cp-text-soft: #6f6f6f;
+      --cp-accent: #b11f4b;
+      --cp-accent-hover: #9a1a41;
+      --cp-accent-soft: rgba(177, 31, 75, 0.08);
+      --cp-accent-fg: #ffffff;
+      --cp-success: #16a34a;
+      --cp-danger: #dc2626;
+      --cp-warning: #f59e0b;
+      --cp-link: #0078d4;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+      --cp-overlay: rgba(255, 255, 255, 0.8);
+      --cp-panel: rgba(255, 255, 255, 0.86);
+      --cp-panel-strong: rgba(255, 255, 255, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.55);
+      --cp-highlight: rgba(177, 31, 75, 0.12);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --cp-bg: #3d3b3a;
+      --cp-bg-elevated: #343231;
+      --cp-surface: #292929;
+      --cp-surface-soft: #2e2e2e;
+      --cp-border: #474747;
+      --cp-border-strong: #5f5f5f;
+      --cp-text: #dedede;
+      --cp-text-muted: #919191;
+      --cp-text-soft: #b0b0b0;
+      --cp-accent: #fd8ea1;
+      --cp-accent-hover: #fb7b91;
+      --cp-accent-soft: rgba(253, 142, 161, 0.14);
+      --cp-accent-fg: #1a1a1a;
+      --cp-success: #4ade80;
+      --cp-danger: #f87171;
+      --cp-warning: #fbbf24;
+      --cp-link: #4da6ff;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+      --cp-overlay: rgba(41, 41, 41, 0.88);
+      --cp-panel: rgba(41, 41, 41, 0.72);
+      --cp-panel-strong: rgba(41, 41, 41, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.04);
+      --cp-highlight: rgba(253, 142, 161, 0.12);
+    }
+    :root {
+      --cp-bg: #f3f0e6;
+      --cp-bg-elevated: #faf8f1;
+      --cp-surface-soft: #ebe6d8;
+      --cp-border: #d8cfb4;
+      --cp-border-strong: #8a7a52;
+      --cp-text: #0f2d45;
+      --cp-text-muted: #506474;
+      --cp-text-soft: #687b88;
+      --cp-accent: #b38a1f;
+      --cp-accent-hover: #967319;
+      --cp-accent-soft: rgba(179, 138, 31, 0.11);
+      --cp-accent-fg: #0b2942;
+      --cp-link: #14557d;
+      --cp-overlay: rgba(243, 240, 230, 0.9);
+      --cp-panel: rgba(255, 255, 255, 0.9);
+      --cp-panel-strong: rgba(255, 255, 255, 0.97);
+      --cp-highlight: rgba(179, 138, 31, 0.16);
+    }
+    html[data-theme="dark"] {
+      --cp-bg: #071b2b;
+      --cp-bg-elevated: #0b2538;
+      --cp-surface: #0f2f46;
+      --cp-surface-soft: #123850;
+      --cp-border: #294d65;
+      --cp-border-strong: #7c91a0;
+      --cp-text: #f2efe6;
+      --cp-text-muted: #b4c2cc;
+      --cp-text-soft: #91a5b4;
+      --cp-accent: #e4bd54;
+      --cp-accent-hover: #f0cc68;
+      --cp-accent-soft: rgba(228, 189, 84, 0.14);
+      --cp-accent-fg: #071b2b;
+      --cp-link: #82c7ec;
+      --cp-overlay: rgba(7, 27, 43, 0.9);
+      --cp-panel: rgba(15, 47, 70, 0.82);
+      --cp-panel-strong: rgba(15, 47, 70, 0.97);
+      --cp-highlight: rgba(228, 189, 84, 0.16);
+    }
+  </style>
+  <link rel="stylesheet" href="./collections.css">
+</head>
+<body>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">E</span><span><strong>Evidences of the True Church</strong><small>Study resources</small></span></a></div></header>
+  <main>
+    <section class="hero" aria-labelledby="page-title"><p class="eyebrow">Faith &amp; study</p><h1 id="page-title">Evidences of the True Church</h1><p>Explore scripture, restored teachings, common questions, and thoughtful comparisons.</p></section>
+    <ul class="resource-list">
+      <li><a class="resource-card" href="./bom_prophets/"><span class="resource-icon" aria-hidden="true">P</span><span><span class="resource-topic">Scripture &amp; people</span><strong>The Book of Mormon Prophets</strong><p>Explore a searchable, zoomable timeline of the record's prophets and teachings.</p></span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="resource-card" href="./638274915042781396/"><span class="resource-icon" aria-hidden="true">B</span><span><span class="resource-topic">Scripture &amp; evidence</span><strong>Evidences of the True Church: The Book of Mormon</strong><p>Explore narrative consistency and Hebrew chiasmus in the record.</p></span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="resource-card" href="./345783929428755657/"><span class="resource-icon" aria-hidden="true">KF</span><span><span class="resource-topic">Prophetic teachings</span><strong>The King Follett Sermon</strong><p>Compare four eyewitness accounts by passage and topic.</p></span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="resource-card" href="./lds_church_characteristics/"><span class="resource-icon" aria-hidden="true">42</span><span><span class="resource-topic">Doctrine &amp; scripture</span><strong>42 Characteristics of Christ's True Church</strong><p>Open each scriptural mark of the Savior's church to reveal its supporting Bible references.</p></span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="resource-card" href="./lds_creedal_responses/"><span class="resource-icon" aria-hidden="true">CR</span><span><span class="resource-topic">Doctrine &amp; responses</span><strong>LDS Creedal Responses</strong><p>Review scripture-based responses to creedal Christian criticisms.</p></span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="resource-card" href="./974309109194538516/"><span class="resource-icon" aria-hidden="true">20</span><span><span class="resource-topic">Questions &amp; responses</span><strong>Top 20 Criticisms</strong><p>Study common criticisms alongside Latter-day Saint responses.</p></span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="resource-card" href="./lds_scripture_responses/"><span class="resource-icon" aria-hidden="true">S</span><span><span class="resource-topic">Scripture &amp; responses</span><strong>20 Bible Passages Used to Challenge LDS Beliefs</strong><p>Read common proof texts in context with scripture-based Latter-day Saint responses.</p></span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="resource-card" href="./religion/religion-comparison.html"><span class="resource-icon" aria-hidden="true">RC</span><span><span class="resource-topic">Beliefs &amp; comparison</span><strong>Religion Comparison</strong><p>Compare beliefs across Christian and world faith traditions.</p></span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="resource-card" href="./light_and_truth_letter/"><span class="resource-icon" aria-hidden="true">LT</span><span><span class="resource-topic">Study &amp; apologetics</span><strong>Evidences of the True Church: Light and Truth Letter</strong><p>Browse Austin Fife's ten-year study by topic, from criticism to response, in a fully in-site reader.</p></span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+    </ul>
+  </main>
+  <footer><a href="./">&larr; All collections</a><span>Evidences of the True Church</span></footer>
+</body>
+</html>
