@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bible translations for reading and study: the World English Bible and NRSV Bible.">
+  <title>Bible Resources | Evidences of the True Church</title>
+  <link rel="canonical" href="https://evidenceoftruth.online/bible_resources/">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg">
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme = param === "light" || param === "dark"
+        ? param
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --cp-bg: #f3f0e6;
+      --cp-bg-elevated: #faf8f1;
+      --cp-surface: #ffffff;
+      --cp-surface-soft: #ebe6d8;
+      --cp-border: #d8cfb4;
+      --cp-border-strong: #8a7a52;
+      --cp-text: #0f2d45;
+      --cp-text-muted: #506474;
+      --cp-text-soft: #687b88;
+      --cp-accent: #b38a1f;
+      --cp-accent-hover: #967319;
+      --cp-accent-soft: rgba(179, 138, 31, 0.11);
+      --cp-accent-fg: #0b2942;
+      --cp-link: #14557d;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --cp-bg: #071b2b;
+      --cp-bg-elevated: #0b2538;
+      --cp-surface: #0f2f46;
+      --cp-surface-soft: #123850;
+      --cp-border: #294d65;
+      --cp-border-strong: #7c91a0;
+      --cp-text: #f2efe6;
+      --cp-text-muted: #b4c2cc;
+      --cp-text-soft: #91a5b4;
+      --cp-accent: #e4bd54;
+      --cp-accent-hover: #f0cc68;
+      --cp-accent-soft: rgba(228, 189, 84, 0.14);
+      --cp-accent-fg: #071b2b;
+      --cp-link: #82c7ec;
+    }
+  </style>
+  <link rel="stylesheet" href="../collections.css">
+  <style>
+    .resource-topic { color: var(--cp-text-muted); }
+    .brand-mark { flex-shrink: 0; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../" aria-label="Evidences of the True Church home">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span><strong>Evidences of the True Church</strong><small>Study resources</small></span>
+      </a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">Bible Resources</h1>
+      <p>Bible translations for reading and study, organized by version. More translations will be added over time.</p>
+    </section>
+    <ul class="resource-list" aria-label="Bible translations">
+      <li>
+        <a class="resource-card" href="https://memconfigmgr.org/web_bible/">
+          <span class="resource-icon" aria-hidden="true">W</span>
+          <span><span class="resource-topic">Translation &amp; study</span><strong>World English Bible (WEB)</strong><p>Full public-domain text hosted on-site, with a book/chapter reader and full-text search.</p></span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
+      <li>
+        <a class="resource-card" href="https://memconfigmgr.org/nrsv_bible/">
+          <span class="resource-icon" aria-hidden="true">N</span>
+          <span><span class="resource-topic">Translation &amp; study</span><strong>NRSV Bible</strong><p>New Revised Standard Version, Updated Edition (NRSVue) &mdash; a book-by-book index linking to the full text on Bible Gateway.</p></span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
+    </ul>
+  </main>
+  <footer><a href="../">&larr; All collections</a><span>Evidences of the True Church</span></footer>
+</body>
+</html>
