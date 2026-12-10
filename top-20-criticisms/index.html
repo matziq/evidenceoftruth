@@ -722,25 +722,25 @@
             "Doctrine and Covenants": "dc-testament/dc", "D&C": "dc-testament/dc", "Official Declaration": "dc-testament/od",
             "Moses": "pgp/moses", "Abraham": "pgp/abr", "Articles of Faith": "pgp/a-of-f", "Article of Faith": "pgp/a-of-f"
         };
+        const SCRIP_VERSES = /:(\d+)(?:\s*[-\u2013\u2014]\s*(\d+))?\b/;
         const SCRIP_RE = new RegExp(
             '\\b(' +
             Object.keys(SCRIP_BOOKS).sort((a, b) => b.length - a.length)
                 .map(b => b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') +
-            ')\\s+(\\d+)(?::(\\d+))?', 'g'
+            ')\\s+(\\d+)(?:' + SCRIP_VERSES.source + ')?\\b', 'g'
         );
-        function scriptureUrl(book, chap, verse) {
-            let path = SCRIP_BOOKS[book], ch = chap, v = verse || null;
-            if (book === "Articles of Faith") { ch = "1"; v = chap; } // one chapter; the number is the verse
-            let url = SCRIP_BASE + path + '/' + ch + '?lang=eng';
-            if (v) url += '&id=p' + v + '#p' + v;
-            return url;
+        function scriptureUrl(path, firstVerse, lastVerse) {
+            const url = SCRIP_BASE + path + '?lang=eng';
+            if (!firstVerse) return url;
+            const first = 'p' + firstVerse;
+            return url + '&id=' + first + (lastVerse ? '-p' + lastVerse : '') + '#' + first;
         }
 
         // ----- preferred LDS source phrases, linked inline (new tab) -----
         const SOURCE_LINKS = [
             { re: /Gospel Topics essays?/g, url: "https://www.churchofjesuschrist.org/study/manual/gospel-topics-essays?lang=eng" },
             { re: /Joseph Smith Papers/g, url: "https://www.josephsmithpapers.org/" },
-            { re: /Critical Text Project/g, url: "https://criticaltext.byustudies.byu.edu/" }
+            { re: /Critical Text Project/g, url: "https://byustudies.byu.edu/book-of-mormon-critical-text-project" }
         ];
 
         // ----- per-card proof / point-of-info links (most-appropriate LDS source) -----
@@ -749,16 +749,16 @@
         const E = "https://www.churchofjesuschrist.org/study/manual/gospel-topics-essays/";
         const F = "https://www.fairlatterdaysaints.org/answers/";
         const CARD_LINKS = [
-            [["Bar'an temple", "https://scripturecentral.org/"], ["Khor Kharfot", F + "Book_of_Mormon/Geography/Arabian_Peninsula"]],
+            [["Bar'an temple", "https://scripturecentral.org/archive/periodicals/journal-article/newly-found-altars-nahom"], ["Khor Kharfot", "https://scripturecentral.org/evidence/book-of-mormon-evidence-eastward-turn"]],
             [["Book of Mormon and DNA Studies", E + "book-of-mormon-and-dna-studies?lang=eng"]],
-            [["Hohokam", "https://scripturecentral.org/"]],
-            [["Book of Mormon Critical Text Project", "https://criticaltext.byustudies.byu.edu/"]],
-            [],
+            [["Hohokam", "https://scripturecentral.org/archive/books/book-chapter/barley-inancientamerica"]],
+            [["Book of Mormon Critical Text Project", "https://byustudies.byu.edu/book-of-mormon-critical-text-project"]],
+            [["Joseph Smith Papers", "https://www.josephsmithpapers.org/site/note-on-seer-stone-images"]],
             [["Gospel Topics essay", E + "translation-and-historicity-of-the-book-of-abraham?lang=eng"]],
-            [["First Vision Accounts", E + "first-vision-accounts?lang=eng"]],
+            [["First Vision Accounts", E + "first-vision-accounts?lang=eng"], ["Joseph Smith Papers", "https://www.josephsmithpapers.org/site/accounts-of-the-first-vision"]],
             [["essays on plural marriage", E + "plural-marriage-in-kirtland-and-nauvoo?lang=eng"]],
             [["Race and the Priesthood", E + "race-and-the-priesthood?lang=eng"]],
-            [["B. H. Roberts", F + "Book_of_Mormon/Plagiarism_accusations/View_of_the_Hebrews"], ["Spalding theory", F + "Book_of_Mormon/Plagiarism_accusations/Spalding_manuscript"]],
+            [["B. H. Roberts", F + "View_of_the_Hebrews_theory_of_Book_of_Mormon_authorship"], ["Spalding theory", F + "The_Spalding_Theory_of_Book_of_Mormon_authorship"]],
             [["Kinderhook plates", F + "Kinderhook_Plates"]],
             [],
             [["Oliver Cowdery, David Whitmer, and Martin Harris", F + "Book_of_Mormon/Witnesses"]],
@@ -766,8 +766,8 @@
             [],
             [["deification", F + "Deification_of_man"]],
             [["essay on Book of Mormon translation", E + "book-of-mormon-translation?lang=eng"]],
-            [["unity of Isaiah", F + "Book_of_Mormon/Anachronisms/Isaiah"]],
-            [["investment reserve", "https://newsroom.churchofjesuschrist.org/article/church-finances"]],
+            [["unity of Isaiah", F + "The_Bible/Relationship_to_the_Book_of_Mormon"]],
+            [["investment reserve", "https://newsroom.churchofjesuschrist.org/article/church-finances-and-a-growing-global-church"]],
             [["Massacre at Mountain Meadows", E + "peace-and-violence-among-19th-century-latter-day-saints?lang=eng"]]
         ];
 
@@ -789,8 +789,12 @@
             });
 
             // 1) inline scripture references -> Gospel Library links (new tab)
-            out = out.replace(SCRIP_RE, (m, book, chap, verse) =>
-                stash('<a class="scrip-link" href="' + scriptureUrl(book, chap, verse) + '" target="_blank" rel="noopener">' + m + '</a>'));
+            out = out.replace(SCRIP_RE, (m, book, chapter, firstVerse, lastVerse) => {
+                const path = SCRIP_BOOKS[book];
+                const isArticle = path === "pgp/a-of-f" && !firstVerse;
+                const url = scriptureUrl(path + '/' + (isArticle ? '1' : chapter), isArticle ? chapter : firstVerse, lastVerse);
+                return stash('<a class="scrip-link" href="' + url + '" target="_blank" rel="noopener">' + m + '</a>');
+            });
 
             // 2) named LDS sources -> links (new tab)
             SOURCE_LINKS.forEach(s => {
@@ -818,8 +822,10 @@
         // =============================
         // SCRIPTURE / SOURCE HELPERS
         // =============================
-        const SCRIPT_BASE = "https://www.churchofjesuschrist.org/study/scriptures/";
-        function sc(ref, path) { return { ref, url: SCRIPT_BASE + path + "?lang=eng" }; }
+        function sc(ref, path) {
+            const [, firstVerse, lastVerse] = ref.match(SCRIP_VERSES) || [];
+            return { ref, url: scriptureUrl(path, firstVerse, lastVerse) };
+        }
 
         // =============================
         // CRITICISMS DATA
@@ -844,8 +850,8 @@
                     sc("Alma 36 (chiasmus)", "bofm/alma/36")
                 ],
                 sources: [
-                    { label: "Scripture Central — “Nahom and the ‘Eastward’ Turn”", url: "https://scripturecentral.org/" },
-                    { label: "Warren Aston, “Lehi and Sariah in Arabia”", url: "https://www.fairlatterdaysaints.org/answers/Book_of_Mormon/Geography/Arabian_Peninsula" }
+                    { label: "Scripture Central — “Nahom and the ‘Eastward’ Turn”", url: "https://scripturecentral.org/archive/periodicals/journal-article/new-light-nahom-and-eastward-turn" },
+                    { label: "Warren Aston, “Lehi and Sariah in Arabia”", url: "https://scripturecentral.org/archive/books/book/lehi-and-sariah-arabia-old-world-setting-book-mormon" }
                 ]
             },
             {
@@ -868,7 +874,7 @@
                 ],
                 sources: [
                     { label: "Gospel Topics Essay — “Book of Mormon and DNA Studies”", url: "https://www.churchofjesuschrist.org/study/manual/gospel-topics-essays/book-of-mormon-and-dna-studies?lang=eng" },
-                    { label: "FAIR — “DNA and the Book of Mormon”", url: "https://www.fairlatterdaysaints.org/answers/Book_of_Mormon/DNA" }
+                    { label: "FAIR — “DNA and the Book of Mormon”", url: F + "DNA_and_the_Book_of_Mormon" }
                 ]
             },
             {
@@ -890,7 +896,7 @@
                     sc("Ether 9:18–19 (animals named)", "bofm/ether/9")
                 ],
                 sources: [
-                    { label: "Scripture Central — “Animals & Metals in the Book of Mormon”", url: "https://scripturecentral.org/" },
+                    { label: "Scripture Central — “Anachronisms: The Wrong Things at the Wrong Time”", url: "https://scripturecentral.org/archive/books/book-chapter/anachronisms-wrong-things-wrong-time" },
                     { label: "FAIR — “Anachronisms”", url: "https://www.fairlatterdaysaints.org/answers/Book_of_Mormon/Anachronisms" }
                 ]
             },
@@ -912,7 +918,7 @@
                     sc("1 Nephi 11 (a frequently cited example)", "bofm/1-ne/11")
                 ],
                 sources: [
-                    { label: "Royal Skousen, Critical Text Project (Maxwell Institute)", url: "https://mi.byu.edu/" },
+                    { label: "Royal Skousen, Critical Text Project (Maxwell Institute)", url: "https://mi.byu.edu/announcing-online-edition-of-the-book-of-mormon-critical-text-project/" },
                     { label: "FAIR — “Changes to the Book of Mormon”", url: "https://www.fairlatterdaysaints.org/answers/Book_of_Mormon/Textual_changes" }
                 ]
             },
@@ -936,7 +942,7 @@
                 ],
                 sources: [
                     { label: "Gospel Topics Essay — “Book of Mormon Translation”", url: "https://www.churchofjesuschrist.org/study/manual/gospel-topics-essays/book-of-mormon-translation?lang=eng" },
-                    { label: "Joseph Smith Papers — seer stone photographs", url: "https://www.josephsmithpapers.org/" }
+                    { label: "Joseph Smith Papers — seer stone photographs", url: "https://www.josephsmithpapers.org/site/note-on-seer-stone-images" }
                 ]
             },
             {
@@ -981,7 +987,7 @@
                 ],
                 sources: [
                     { label: "Gospel Topics Essay — “First Vision Accounts”", url: "https://www.churchofjesuschrist.org/study/manual/gospel-topics-essays/first-vision-accounts?lang=eng" },
-                    { label: "Joseph Smith Papers — First Vision documents", url: "https://www.josephsmithpapers.org/" }
+                    { label: "Joseph Smith Papers — First Vision documents", url: "https://www.josephsmithpapers.org/site/accounts-of-the-first-vision" }
                 ]
             },
             {
@@ -1048,8 +1054,8 @@
                     sc("Isaiah 29:11–14 (the prophesied book)", "ot/isa/29")
                 ],
                 sources: [
-                    { label: "FAIR — “View of the Hebrews”", url: "https://www.fairlatterdaysaints.org/answers/Book_of_Mormon/Plagiarism_accusations/View_of_the_Hebrews" },
-                    { label: "FAIR — “Spalding manuscript theory”", url: "https://www.fairlatterdaysaints.org/answers/Book_of_Mormon/Plagiarism_accusations/Spalding_manuscript" }
+                    { label: "FAIR — “View of the Hebrews”", url: F + "View_of_the_Hebrews_theory_of_Book_of_Mormon_authorship" },
+                    { label: "FAIR — “Spalding manuscript theory”", url: F + "The_Spalding_Theory_of_Book_of_Mormon_authorship" }
                 ]
             },
             {
@@ -1070,7 +1076,7 @@
                 ],
                 sources: [
                     { label: "FAIR — “Kinderhook plates”", url: "https://www.fairlatterdaysaints.org/answers/Kinderhook_Plates" },
-                    { label: "BYU Studies — “Kinderhook Plates and the Translation Question”", url: "https://byustudies.byu.edu/" }
+                    { label: "BYU Religious Studies Center — “The Kinderhook Plates”", url: "https://rsc.byu.edu/reason-faith/kinderhook-plates" }
                 ]
             },
             {
@@ -1092,7 +1098,7 @@
                 ],
                 sources: [
                     { label: "FAIR — “Temple and Freemasonry”", url: "https://www.fairlatterdaysaints.org/answers/Mormonism_and_Freemasonry" },
-                    { label: "Maxwell Institute — temple studies", url: "https://mi.byu.edu/" }
+                    { label: "Maxwell Institute — temple studies", url: "https://mi.byu.edu/lets-talk-about-temples/" }
                 ]
             },
             {
@@ -1115,7 +1121,7 @@
                 ],
                 sources: [
                     { label: "FAIR — “Witnesses of the Book of Mormon”", url: "https://www.fairlatterdaysaints.org/answers/Book_of_Mormon/Witnesses" },
-                    { label: "Richard L. Anderson, “Investigating the Book of Mormon Witnesses”", url: "https://rsc.byu.edu/" }
+                    { label: "Richard L. Anderson, “Investigating the Book of Mormon Witnesses”", url: "https://www.deseretbook.com/product/5089770.html" }
                 ]
             },
             {
@@ -1137,8 +1143,8 @@
                     sc("Ezekiel 37:15–17 (two records, Judah and Joseph)", "ot/ezek/37")
                 ],
                 sources: [
-                    { label: "FAIR — “Revelation 22 and the canon”", url: "https://www.fairlatterdaysaints.org/answers/Bible/Adding_to_the_Bible" },
-                    { label: "Scripture Central — open canon", url: "https://scripturecentral.org/" }
+                    { label: "FAIR — “Revelation 22 and the canon”", url: F + "The_Bible/Open_canon_vs._closed_canon" },
+                    { label: "Scripture Central — open canon", url: "https://scripturecentral.org/knowhy/does-the-book-of-revelation-establish-a-closed-canon" }
                 ]
             },
             {
@@ -1206,7 +1212,7 @@
                 ],
                 sources: [
                     { label: "Gospel Topics — “Book of Mormon Translation”", url: "https://www.churchofjesuschrist.org/study/manual/gospel-topics-essays/book-of-mormon-translation?lang=eng" },
-                    { label: "FAIR — “1826 trial / money digging”", url: "https://www.fairlatterdaysaints.org/answers/Joseph_Smith/Legal_issues/1826_trial" }
+                    { label: "FAIR — “1826 trial / money digging”", url: F + "Joseph_Smith%27s_1826_trial" }
                 ]
             },
             {
@@ -1228,8 +1234,8 @@
                     sc("3 Nephi 23:1 (search the words of Isaiah)", "bofm/3-ne/23")
                 ],
                 sources: [
-                    { label: "FAIR — “Isaiah in the Book of Mormon”", url: "https://www.fairlatterdaysaints.org/answers/Book_of_Mormon/Anachronisms/Isaiah" },
-                    { label: "Scripture Central — Isaiah studies", url: "https://scripturecentral.org/" }
+                    { label: "FAIR — “Isaiah in the Book of Mormon”", url: F + "The_Bible/Relationship_to_the_Book_of_Mormon" },
+                    { label: "Scripture Central — Isaiah studies", url: "https://scripturecentral.org/archive/books/book/isaiah-book-mormon" }
                 ]
             },
             {
@@ -1251,7 +1257,7 @@
                     sc("D&C 119 (the law of tithing)", "dc-testament/dc/119")
                 ],
                 sources: [
-                    { label: "Church Newsroom — “Church Finances”", url: "https://newsroom.churchofjesuschrist.org/article/church-finances" },
+                    { label: "Church Newsroom — “Church Finances and a Growing Global Faith”", url: "https://newsroom.churchofjesuschrist.org/article/church-finances-and-a-growing-global-church" },
                     { label: "FAIR — “Church finances and Ensign Peak”", url: "https://www.fairlatterdaysaints.org/answers/Church_finances" }
                 ]
             },
@@ -1274,7 +1280,7 @@
                 ],
                 sources: [
                     { label: "Gospel Topics — “Peace and Violence among 19th-Century Latter-day Saints”", url: "https://www.churchofjesuschrist.org/study/manual/gospel-topics-essays/peace-and-violence-among-19th-century-latter-day-saints?lang=eng" },
-                    { label: "Walker, Turley & Leonard, “Massacre at Mountain Meadows” (Oxford, 2008)", url: "https://global.oup.com/" }
+                    { label: "Walker, Turley & Leonard, “Massacre at Mountain Meadows” (Oxford, 2008)", url: "https://academic.oup.com/book/50066" }
                 ]
             }
         ];
@@ -1401,7 +1407,7 @@
             head.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
         cardsEl.addEventListener('keydown', (e) => {
-            if (e.target.closest('.eot-link-btn')) return;
+            if (e.target.closest('a,.eot-link-btn')) return;
             if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.card-head')) {
                 e.preventDefault();
                 e.target.closest('.card-head').click();
