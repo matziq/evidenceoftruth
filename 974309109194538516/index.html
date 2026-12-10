@@ -13,7 +13,6 @@
       destination.pathname += location.pathname.replace(/^\/974309109194538516\/?/, "");
       destination.search = location.search;
       destination.hash = location.hash;
-      document.getElementById("destination").href = destination.href;
       location.replace(destination.href);
     })();
   </script>
