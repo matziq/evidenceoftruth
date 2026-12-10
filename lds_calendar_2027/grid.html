@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Latter-day Saint Calendar</title>
+<meta name="description" content="A 2027 calendar of Latter-day Saint observances, General Conference, Fast Sundays, and Restoration anniversaries with add-to-calendar links.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f5c451'/%3E%3Cstop offset='1' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Crect x='14' y='18' width='36' height='32' rx='5' fill='%23fff'/%3E%3Crect x='14' y='18' width='36' height='9' rx='4' fill='%231e3a8a'/%3E%3Cpath d='M32 30v14M26 35h12' stroke='%23c99a2e' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6f7fb; --bg2:#eef1f8; --card:#ffffff; --ink:#1b2335; --muted:#5b6478; --line:#e3e7f0;
+  --brand:#1e3a8a; --gold:#c99a2e; --shadow:0 10px 30px rgba(20,30,60,.10);
+  --c-conf:#d4a017; --c-holy:#c0392b; --c-fast:#7c3aed; --c-rest:#2563eb; --c-org:#0d9488; --c-heri:#ea580c; --c-fam:#16a34a;
+}
+[data-theme="dark"]{
+  --bg:#0d1220; --bg2:#121a2e; --card:#161f36; --ink:#e8ecf6; --muted:#9aa5bf; --line:#263152;
+  --brand:#8fb0ff; --gold:#f0c35a; --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);transition:background .4s,color .4s;line-height:1.5}
+a{color:inherit}
+/* Hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:56px 24px 80px;text-align:center;
+  background:linear-gradient(120deg,#0f1f4d,#1e3a8a,#3b5bc9,#7a5c1a,#c99a2e);background-size:300% 300%;animation:flow 18s ease infinite}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero h1{margin:0;font-size:clamp(2rem,5vw,3.4rem);font-weight:800;letter-spacing:-.5px;animation:rise .9s ease both}
+.hero p{margin:10px auto 0;max-width:720px;opacity:.92;font-size:1.08rem;animation:rise .9s .15s ease both}
+.hero .year{display:inline-block;margin-bottom:10px;padding:4px 14px;border:1px solid rgba(255,255,255,.45);border-radius:999px;font-weight:600;letter-spacing:3px;font-size:.85rem;animation:rise .9s ease both;backdrop-filter:blur(4px)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.25;background:radial-gradient(circle,#fff,transparent 70%);animation:float 14s ease-in-out infinite}
+.orb.a{width:260px;height:260px;left:-60px;top:-40px}
+.orb.b{width:180px;height:180px;right:6%;top:30px;animation-delay:-5s}
+.orb.c{width:120px;height:120px;left:40%;bottom:-40px;animation-delay:-9s}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-25px)}}
+.wave{position:absolute;bottom:-1px;left:0;width:100%;height:60px}
+.wave path{fill:var(--bg);transition:fill .4s}
+/* Toolbar */
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.toolbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 0}
+.toolbar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.88rem;cursor:pointer;display:flex;align-items:center;gap:7px;transition:transform .2s,box-shadow .2s,opacity .2s}
+.chip:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.chip .dot{width:10px;height:10px;border-radius:50%}
+.chip.off{opacity:.4}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{border:none;border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.9rem;transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);filter:brightness(1.05)}
+.btn.primary{background:linear-gradient(135deg,var(--brand),#3b5bc9);color:#fff}
+[data-theme="dark"] .btn.primary{background:linear-gradient(135deg,#3b5bc9,#6d8ef5)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+input[type=search]{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;min-width:200px;font-size:.9rem}
+/* Next up */
+.next{margin:28px auto 8px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:var(--card);border-radius:18px;padding:18px 22px;box-shadow:var(--shadow);border:1px solid var(--line);animation:rise .8s .3s ease both}
+.next .badge{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:800;line-height:1.05;text-align:center;font-size:.8rem}
+.next .badge b{font-size:1.5rem;display:block}
+.next h3{margin:0;font-size:1.1rem}.next small{color:var(--muted)}
+.count{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.3rem;color:var(--gold)}
+/* Months grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:22px;margin:24px 0 40px}
+.month{background:var(--card);border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease,box-shadow .3s}
+.month.show{opacity:1;transform:none}
+.month:hover{box-shadow:0 16px 40px rgba(20,30,60,.18)}
+.mhead{padding:14px 18px;display:flex;justify-content:space-between;align-items:baseline;color:#fff;background:linear-gradient(135deg,var(--m1),var(--m2))}
+.mhead h2{margin:0;font-size:1.25rem}.mhead span{opacity:.85;font-size:.85rem}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:12px 14px 6px}
+.dow{font-size:.7rem;text-align:center;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.day{position:relative;aspect-ratio:1/1;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.85rem;color:var(--ink);transition:transform .2s,background .2s}
+.day.sun{color:var(--brand);font-weight:600}
+.day.has{cursor:pointer;font-weight:700;color:#fff;background:var(--ev)}
+.day.has.multi{background:linear-gradient(135deg,var(--ev),var(--ev2))}
+.day.has:hover{transform:scale(1.15);z-index:2;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.day.today{outline:2px solid var(--gold);outline-offset:1px}
+.day.dim{opacity:.18}
+.evlist{list-style:none;margin:0;padding:6px 14px 16px;display:flex;flex-direction:column;gap:6px}
+.ev{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;cursor:pointer;background:color-mix(in srgb,var(--c) 8%,transparent);transition:transform .2s,background .2s}
+.ev:hover{transform:translateX(4px);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.ev .d{font-weight:800;min-width:56px;color:var(--c);font-size:.85rem;display:flex;align-items:center;gap:6px}.ev .d::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.ev .t{font-weight:600;font-size:.92rem}
+.ev .s{display:block;font-size:.78rem;color:var(--muted);font-weight:400}
+.ev .add{margin-left:auto;font-size:.75rem;color:var(--muted);white-space:nowrap;align-self:center}
+.ev.hide,.ev.hide2{display:none}
+/* Modal */
+.backdrop{position:fixed;inset:0;background:rgba(8,12,24,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.backdrop.open{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{background:var(--card);color:var(--ink);border-radius:20px;max-width:520px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden;animation:pop .35s cubic-bezier(.16,1,.3,1)}
+@keyframes pop{from{transform:scale(.85) translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.modal .top{padding:22px 24px;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#000))}
+.modal .top small{opacity:.9;text-transform:uppercase;letter-spacing:1.5px;font-size:.72rem}
+.modal .top h3{margin:4px 0 2px;font-size:1.4rem}
+.modal .body{padding:18px 24px 8px}
+.modal .body p{margin:0 0 12px;color:var(--muted)}
+.modal .q{font-weight:700;margin:6px 0 12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 24px 20px}
+.opt{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-decoration:none;font-weight:600;font-size:.9rem;cursor:pointer;transition:transform .2s,border-color .2s}
+.opt:hover{transform:translateY(-2px);border-color:var(--c)}
+.opt svg{width:22px;height:22px;flex:none}
+.modal .foot{display:flex;justify-content:flex-end;padding:0 24px 20px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;transition:transform .4s cubic-bezier(.16,1,.3,1);z-index:200}
+.toast.show{transform:translateX(-50%) translateY(0)}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:10px 20px 40px;max-width:900px;margin:0 auto}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.next{grid-template-columns:auto 1fr}.next .count{grid-column:1/-1}.opts{grid-template-columns:1fr}input[type=search]{min-width:0;width:100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.month{opacity:1;transform:none}}
+@media print{.toolbar,.hero .orb,.next,.backdrop{display:none}.month{opacity:1;transform:none;break-inside:avoid;box-shadow:none}}
+</style>
+<link rel="stylesheet" href="../resource-nav.css">
+</head>
+<body>
+<nav class="lds-resource-nav" aria-label="Evidences of the True Church"><div class="lds-resource-nav__inner"><a class="lds-resource-nav__home" href="../"><span class="lds-resource-nav__mark" aria-hidden="true">E</span><span><strong>Evidences of the True Church</strong><small>Study resources</small></span></a></div></nav>
+<header class="hero">
+  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+  <div class="year">2027</div>
+  <h1>Latter-day Saint Calendar</h1>
+  <p>General Conference, sacred holidays, Fast Sundays, and Restoration anniversaries. Click any highlighted day or event to add it to your calendar.</p>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z"/></svg>
+</header>
+
+<nav class="toolbar" aria-label="Filters and actions">
+  <div class="wrap">
+    <div class="chips" id="chips"></div>
+    <div class="actions">
+      <input type="search" id="q" placeholder="Search events…" aria-label="Search events">
+      <a class="btn ghost" href="./" style="text-decoration:none">◎ Wheel view</a>
+      <button class="btn primary" id="allIcs" title="Download every visible event as one .ics file">⬇ Add all</button>
+      <button class="btn ghost" id="theme" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="next" id="next" aria-live="polite"></section>
+  <section class="grid" id="grid"></section>
+</main>
+
+<footer>
+  Dates for General Conference follow the Church's established first-weekend-of-April and October pattern; session times are listed in Mountain Time and may change. Fast Sundays are normally the first Sunday of each month; in April and October they are typically held the Sunday before conference—follow local leadership direction. Historical dates mark anniversaries of events in Church history.<br>
+  This is an unofficial personal reference and is not published by The Church of Jesus Christ of Latter-day Saints.
+</footer>
+
+<div class="backdrop" id="bd" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal" id="modal">
+    <div class="top"><small id="mCat"></small><h3 id="mTitle"></h3><div id="mDate"></div></div>
+    <div class="body"><p id="mDesc"></p><div class="q">Would you like to add this to your calendar?</div></div>
+    <div class="opts">
+      <a class="opt" id="oGoogle" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3" fill="#4285f4"/><rect x="3" y="4" width="18" height="5" rx="2" fill="#1a73e8"/><text x="12" y="18" font-size="8" text-anchor="middle" fill="#fff" font-weight="700">G</text></svg>Google Calendar</a>
+      <a class="opt" id="oOutlook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3" fill="#0078d4"/><text x="12" y="17" font-size="9" text-anchor="middle" fill="#fff" font-weight="700">O</text></svg>Outlook.com</a>
+      <a class="opt" id="oO365" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3" fill="#d83b01"/><text x="12" y="17" font-size="7" text-anchor="middle" fill="#fff" font-weight="700">365</text></svg>Microsoft 365</a>
+      <button class="opt" id="oIcs"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3" fill="#555"/><path d="M12 8v7m-3-3 3 3 3-3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Apple / .ics file</button>
+    </div>
+    <div class="foot"><button class="btn ghost" id="mClose">No, thanks</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const YEAR = 2027;
+const CATS = {
+  conf:{name:"General Conference",color:"var(--c-conf)",hex:"#d4a017"},
+  holy:{name:"Sacred Holidays",color:"var(--c-holy)",hex:"#c0392b"},
+  fast:{name:"Fast Sunday",color:"var(--c-fast)",hex:"#7c3aed"},
+  rest:{name:"Restoration History",color:"var(--c-rest)",hex:"#2563eb"},
+  org:{name:"Organizations",color:"var(--c-org)",hex:"#0d9488"},
+  heri:{name:"Pioneer Heritage",color:"var(--c-heri)",hex:"#ea580c"},
+  fam:{name:"Family & National",color:"var(--c-fam)",hex:"#16a34a"}
+};
+// [month (1-12), day, category, title, description, optional end day (inclusive)]
+const RAW = [
+  [1,1,"fam","New Year's Day","A fresh start for personal and family goals, scripture study, and temple worship."],
+  [1,18,"fam","Martin Luther King Jr. Day","U.S. holiday honoring Dr. King's legacy of service, faith, and civil rights."],
+  [3,17,"org","Relief Society Organized (1842)","Anniversary of the organization of the Relief Society in Nauvoo, Illinois."],
+  [3,21,"holy","Palm Sunday","Remembering the Savior's triumphal entry into Jerusalem and the start of Holy Week."],
+  [3,25,"holy","Holy Thursday – The Last Supper","The Savior institutes the sacrament and suffers in Gethsemane."],
+  [3,26,"holy","Good Friday","Remembering the Crucifixion of Jesus Christ. Also the anniversary of the first Book of Mormon sales (March 26, 1830)."],
+  [3,27,"rest","Kirtland Temple Dedicated (1836)","Anniversary of the dedication of the first temple of this dispensation."],
+  [3,28,"holy","Easter Sunday","Celebrating the Resurrection of Jesus Christ and the promise of eternal life."],
+  [4,3,"conf","General Conference – Saturday","197th Annual General Conference. Sessions typically 10 a.m., 2 p.m., and 6 p.m. Mountain Time.",4],
+  [4,3,"rest","Elijah Appears in the Kirtland Temple (1836)","Anniversary of the restoration of sealing keys (D&C 110)."],
+  [4,6,"rest","Church Organized (1830)","Anniversary of the organization of the Church in Fayette, New York; also the Salt Lake Temple dedication (1893)."],
+  [5,9,"fam","Mother's Day","Honoring mothers and the women who nurture us."],
+  [5,15,"rest","Aaronic Priesthood Restored (1829)","John the Baptist confers the Aaronic Priesthood on Joseph Smith and Oliver Cowdery near Harmony, Pennsylvania."],
+  [5,31,"fam","Memorial Day","U.S. holiday honoring those who gave their lives in military service."],
+  [6,1,"heri","Brigham Young's Birthday (1801)","Birthday of the second President of the Church and leader of the pioneer exodus."],
+  [6,20,"fam","Father's Day","Honoring fathers and the men who guide and protect us."],
+  [6,27,"rest","Martyrdom of Joseph & Hyrum Smith (1844)","Anniversary of the martyrdom at Carthage Jail, Illinois."],
+  [7,4,"fam","Independence Day","U.S. holiday celebrating liberty and the inspired Constitution."],
+  [7,24,"heri","Pioneer Day","Anniversary of the pioneers' arrival in the Salt Lake Valley (1847)."],
+  [8,25,"org","Primary Organized (1878)","Anniversary of the first Primary meeting in Farmington, Utah."],
+  [9,6,"fam","Labor Day","U.S. holiday honoring work and workers."],
+  [9,21,"rest","Moroni Visits Joseph Smith (1823)","Anniversary of the angel Moroni's first visit to Joseph Smith."],
+  [9,22,"rest","Gold Plates Received (1827)","Anniversary of Joseph Smith receiving the plates from the Hill Cumorah."],
+  [10,2,"conf","General Conference – Saturday","197th Semiannual General Conference. Sessions typically 10 a.m., 2 p.m., and 6 p.m. Mountain Time.",3],
+  [11,11,"fam","Veterans Day","U.S. holiday honoring all who have served in the armed forces."],
+  [11,25,"fam","Thanksgiving Day","A day of gratitude for the Lord's blessings."],
+  [11,28,"org","Young Women Organized (1869)","Anniversary of the Young Ladies' Retrenchment Association, forerunner of Young Women."],
+  [12,5,"holy","First Presidency Christmas Devotional","Traditionally held the first Sunday of December. Check ChurchofJesusChrist.org for the official time."],
+  [12,9,"org","Sunday School Organized (1849)","Anniversary of the first Sunday School in the Salt Lake Valley."],
+  [12,23,"rest","Joseph Smith's Birthday (1805)","Birthday of the Prophet Joseph Smith in Sharon, Vermont."],
+  [12,24,"holy","Christmas Eve","A time to read Luke 2 and reflect on the birth of the Savior."],
+  [12,25,"holy","Christmas Day","Celebrating the birth of Jesus Christ, the Light of the World."],
+  [12,31,"fam","New Year's Eve","Reflecting on the year's blessings."]
+];
+// Fix the conference titles for multi-day entries
+RAW.forEach(r=>{ if(r[2]==="conf") r[3]="General Conference"; });
+
+// Fast Sundays: first Sunday of each month; April/October moved to the Sunday before conference
+function firstSunday(m){ const d=new Date(YEAR,m-1,1); return 1+((7-d.getDay())%7); }
+for(let m=1;m<=12;m++){
+  if(m===4){ RAW.push([3,28,"fast","Fast Sunday (April)","Typically held the Sunday before General Conference. Coincides with Easter in 2027—follow local leadership direction."]); continue; }
+  if(m===10){ RAW.push([9,26,"fast","Fast Sunday (October)","Typically held the Sunday before General Conference—follow local leadership direction."]); continue; }
+  RAW.push([m,firstSunday(m),"fast","Fast Sunday","Fast and testimony meeting. An opportunity to fast for two meals and give a generous fast offering."]);
+}
+
+const EVENTS = RAW.map((r,i)=>({id:i,m:r[0],d:r[1],cat:r[2],title:r[3],desc:r[4],end:r[5]||r[1]}))
+  .sort((a,b)=>a.m-b.m||a.d-b.d||a.cat.localeCompare(b.cat));
+
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const GRAD=[["#1e3a8a","#3b82f6"],["#9d174d","#ec4899"],["#065f46","#10b981"],["#b45309","#f59e0b"],["#6d28d9","#a78bfa"],["#0e7490","#22d3ee"],["#b91c1c","#f97316"],["#a16207","#facc15"],["#7c2d12","#ea580c"],["#78350f","#d97706"],["#4338ca","#818cf8"],["#14532d","#dc2626"]];
+const pad=n=>String(n).padStart(2,"0");
+const fmtDate=(m,d)=>new Date(YEAR,m-1,d).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+const ymd=(m,d)=>`${YEAR}${pad(m)}${pad(d)}`;
+const iso=(m,d)=>`${YEAR}-${pad(m)}-${pad(d)}`;
+function nextDay(m,d){const x=new Date(YEAR,m-1,d+1);return {y:x.getFullYear(),m:x.getMonth()+1,d:x.getDate()};}
+const active=new Set(Object.keys(CATS));
+let query="";
+
+/* Chips */
+const chips=document.getElementById("chips");
+Object.entries(CATS).forEach(([k,c])=>{
+  const b=document.createElement("button");b.className="chip";b.innerHTML=`<span class="dot" style="background:${c.color}"></span>${c.name}`;
+  b.setAttribute("aria-pressed","true");
+  b.onclick=()=>{active.has(k)?active.delete(k):active.add(k);b.classList.toggle("off");b.setAttribute("aria-pressed",active.has(k));applyFilter();};
+  chips.appendChild(b);
+});
+
+/* Build months */
+const grid=document.getElementById("grid");
+const today=new Date();
+MONTHS.forEach((name,mi)=>{
+  const m=mi+1, first=new Date(YEAR,mi,1).getDay(), days=new Date(YEAR,m,0).getDate();
+  const evs=EVENTS.filter(e=>e.m===m);
+  const sec=document.createElement("article");sec.className="month";sec.id="m"+m;
+  sec.style.setProperty("--m1",GRAD[mi][0]);sec.style.setProperty("--m2",GRAD[mi][1]);
+  let cal=["S","M","T","W","T","F","S"].map(x=>`<div class="dow">${x}</div>`).join("");
+  for(let i=0;i<first;i++) cal+=`<div></div>`;
+  for(let d=1;d<=days;d++){
+    const on=evs.filter(e=>d>=e.d&&d<=e.end);
+    const sun=new Date(YEAR,mi,d).getDay()===0;
+    const isToday=today.getFullYear()===YEAR&&today.getMonth()===mi&&today.getDate()===d;
+    if(on.length){
+      const c1=CATS[on[0].cat].color,c2=CATS[(on[1]||on[0]).cat].color;
+      cal+=`<div class="day has${on.length>1?" multi":""}${isToday?" today":""}" tabindex="0" role="button" data-ids="${on.map(e=>e.id).join(",")}" style="--ev:${c1};--ev2:${c2}" title="${on.map(e=>e.title).join(" • ")}" aria-label="${fmtDate(m,d)}: ${on.map(e=>e.title).join(", ")}">${d}</div>`;
+    } else cal+=`<div class="day${sun?" sun":""}${isToday?" today":""}">${d}</div>`;
+  }
+  const list=evs.map(e=>`<li class="ev" tabindex="0" role="button" data-id="${e.id}" data-cat="${e.cat}" style="--c:${CATS[e.cat].color}">
+      <span class="d">${MONTHS[mi].slice(0,3)} ${e.d}${e.end!==e.d?"–"+e.end:""}</span>
+      <span class="t">${e.title}<span class="s">${CATS[e.cat].name}</span></span><span class="add">＋ Add</span></li>`).join("");
+  sec.innerHTML=`<div class="mhead"><h2>${name}</h2><span>${evs.length} event${evs.length===1?"":"s"}</span></div><div class="cal">${cal}</div><ul class="evlist">${list}</ul>`;
+  grid.appendChild(sec);
+});
+
+/* Scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target);}}),{threshold:.08});
+document.querySelectorAll(".month").forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+"ms";io.observe(el);});
+
+/* Filter */
+function applyFilter(){
+  document.querySelectorAll(".ev").forEach(li=>{
+    const ev=EVENTS.find(x=>x.id==li.dataset.id);
+    li.classList.toggle("hide",!active.has(ev.cat));
+    li.classList.toggle("hide2",!!query&&!(ev.title+" "+ev.desc).toLowerCase().includes(query));
+  });
+  document.querySelectorAll(".day.has").forEach(d=>{
+    const ids=d.dataset.ids.split(",").map(Number);
+    const vis=ids.some(id=>{const ev=EVENTS.find(x=>x.id===id);return active.has(ev.cat)&&(!query||(ev.title+" "+ev.desc).toLowerCase().includes(query));});
+    d.classList.toggle("dim",!vis);
+  });
+}
+document.getElementById("q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();applyFilter();});
+
+/* Calendar links */
+function links(ev){
+  const end=nextDay(ev.m,ev.end);
+  const endY=`${end.y}${pad(end.m)}${pad(end.d)}`, endIso=`${end.y}-${pad(end.m)}-${pad(end.d)}`;
+  const text=encodeURIComponent(ev.title), det=encodeURIComponent(ev.desc);
+  return {
+    google:`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${ymd(ev.m,ev.d)}/${endY}&details=${det}`,
+    outlook:`https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=${text}&startdt=${iso(ev.m,ev.d)}&enddt=${endIso}&allday=true&body=${det}`,
+    o365:`https://outlook.office.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=${text}&startdt=${iso(ev.m,ev.d)}&enddt=${endIso}&allday=true&body=${det}`,
+    endY
+  };
+}
+const esc=s=>s.replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+function vevent(ev){
+  const l=links(ev), stamp=new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+  return ["BEGIN:VEVENT",`UID:lds-${YEAR}-${ev.id}-${ymd(ev.m,ev.d)}@lds-calendar`,`DTSTAMP:${stamp}`,
+    `DTSTART;VALUE=DATE:${ymd(ev.m,ev.d)}`,`DTEND;VALUE=DATE:${l.endY}`,`SUMMARY:${esc(ev.title)}`,
+    `DESCRIPTION:${esc(ev.desc)}`,`CATEGORIES:${esc(CATS[ev.cat].name)}`,"TRANSP:TRANSPARENT","END:VEVENT"].join("\r\n");
+}
+function downloadIcs(list,name){
+  const body=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//LDS Calendar 2027//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:Latter-day Saint Calendar 2027",...list.map(vevent),"END:VCALENDAR"].join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([body],{type:"text/calendar;charset=utf-8"}));
+  a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+}
+
+/* Modal */
+const bd=document.getElementById("bd"),modal=document.getElementById("modal");let cur=null,lastFocus=null;
+function openModal(ev){
+  cur=ev;lastFocus=document.activeElement;
+  modal.style.setProperty("--c",CATS[ev.cat].hex);
+  document.getElementById("mCat").textContent=CATS[ev.cat].name;
+  document.getElementById("mTitle").textContent=ev.title;
+  document.getElementById("mDate").textContent=fmtDate(ev.m,ev.d)+(ev.end!==ev.d?" – "+fmtDate(ev.m,ev.end):"");
+  document.getElementById("mDesc").textContent=ev.desc;
+  const l=links(ev);
+  document.getElementById("oGoogle").href=l.google;
+  document.getElementById("oOutlook").href=l.outlook;
+  document.getElementById("oO365").href=l.o365;
+  bd.classList.add("open");document.getElementById("oGoogle").focus();
+}
+function closeModal(){bd.classList.remove("open");lastFocus&&lastFocus.focus();}
+document.getElementById("mClose").onclick=closeModal;
+bd.addEventListener("click",e=>{if(e.target===bd)closeModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&bd.classList.contains("open"))closeModal();});
+document.getElementById("oIcs").onclick=()=>{downloadIcs([cur],cur.title.replace(/[^\w]+/g,"_")+".ics");toast("Calendar file downloaded");closeModal();};
+["oGoogle","oOutlook","oO365"].forEach(id=>document.getElementById(id).addEventListener("click",()=>{toast("Opening your calendar…");setTimeout(closeModal,200);}));
+
+/* Day with multiple events: pick the first visible; list items open directly */
+function activate(el){
+  if(el.classList.contains("ev")) return openModal(EVENTS.find(x=>x.id==el.dataset.id));
+  const ids=el.dataset.ids.split(",").map(Number).map(id=>EVENTS.find(x=>x.id===id));
+  const vis=ids.filter(e=>active.has(e.cat));
+  if(vis.length>1){ const li=document.querySelector(`.ev[data-id="${vis[0].id}"]`); li.scrollIntoView({behavior:"smooth",block:"center"}); vis.forEach(v=>{const n=document.querySelector(`.ev[data-id="${v.id}"]`);n.animate([{transform:"scale(1)"},{transform:"scale(1.04)"},{transform:"scale(1)"}],{duration:600});}); openModal(vis[0]); }
+  else openModal(vis[0]||ids[0]);
+}
+grid.addEventListener("click",e=>{const el=e.target.closest(".ev,.day.has");if(el)activate(el);});
+grid.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".ev,.day.has")){e.preventDefault();activate(e.target);}});
+
+document.getElementById("allIcs").onclick=()=>{
+  const list=EVENTS.filter(e=>active.has(e.cat)&&(!query||(e.title+" "+e.desc).toLowerCase().includes(query)));
+  if(!list.length) return toast("No events match your filters");
+  if(confirm(`Add ${list.length} event${list.length>1?"s":""} to your calendar? A single .ics file will download that you can open in Outlook, Apple Calendar, or import into Google Calendar.`)){
+    downloadIcs(list,"LDS_Calendar_2027.ics");toast(`${list.length} events downloaded`);
+  }
+};
+
+/* Toast */
+let tt;function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2200);}
+
+/* Theme */
+const th=document.getElementById("theme");
+function setTheme(t){document.documentElement.dataset.theme=t;th.textContent=t==="dark"?"☀️":"🌙";try{localStorage.setItem("ldscal-theme",t);}catch(e){}}
+setTheme((()=>{try{return localStorage.getItem("ldscal-theme")}catch(e){return null}})()||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+th.onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+
+/* Next up countdown */
+function renderNext(){
+  const now=new Date();let up=EVENTS.find(e=>new Date(YEAR,e.m-1,e.end,23,59)>=now);
+  const box=document.getElementById("next");
+  if(!up){box.innerHTML=`<div class="badge" style="background:var(--gold)">✓</div><div><h3>That's a wrap on 2027</h3><small>Thanks for following along this year.</small></div>`;return;}
+  const start=new Date(YEAR,up.m-1,up.d), diff=start-now;
+  const c=CATS[up.cat];
+  let cd;
+  if(diff<=0) cd="Today";
+  else{const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,mi=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;cd=`${d}d ${pad(h)}h ${pad(mi)}m ${pad(s)}s`;}
+  box.innerHTML=`<div class="badge" style="background:${c.color}">${MONTHS[up.m-1].slice(0,3).toUpperCase()}<b>${up.d}</b></div>
+    <div><small>NEXT UP · ${c.name}</small><h3>${up.title}</h3><small>${fmtDate(up.m,up.d)}</small></div>
+    <div style="text-align:right"><div class="count">${cd}</div><button class="btn primary" style="margin-top:6px" id="nextAdd">＋ Add to calendar</button></div>`;
+  document.getElementById("nextAdd").onclick=()=>openModal(up);
+}
+renderNext();setInterval(()=>{if(!bd.classList.contains("open"))renderNext();},1000);
+</script>
+</body>
+</html>
+
