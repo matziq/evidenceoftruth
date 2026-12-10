@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../deep-links.css">
+<script src="../deep-links.js"></script>
 <title>2027 Latter-day Saint Calendar</title>
 <meta name="description" content="A 2027 calendar of Latter-day Saint observances, General Conference, Fast Sundays, and Restoration anniversaries with add-to-calendar links.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f5c451'/%3E%3Cstop offset='1' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Crect x='14' y='18' width='36' height='32' rx='5' fill='%23fff'/%3E%3Crect x='14' y='18' width='36' height='9' rx='4' fill='%231e3a8a'/%3E%3Cpath d='M32 30v14M26 35h12' stroke='%23c99a2e' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -97,7 +99,7 @@ input[type=search]{border:1px solid var(--line);background:var(--card);color:var
 .opt{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-decoration:none;font-weight:600;font-size:.9rem;cursor:pointer;transition:transform .2s,border-color .2s}
 .opt:hover{transform:translateY(-2px);border-color:var(--c)}
 .opt svg{width:22px;height:22px;flex:none}
-.modal .foot{display:flex;justify-content:flex-end;padding:0 24px 20px}
+.modal .foot{display:flex;justify-content:space-between;align-items:center;padding:0 24px 20px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;transition:transform .4s cubic-bezier(.16,1,.3,1);z-index:200}
 .toast.show{transform:translateX(-50%) translateY(0)}
 footer{color:var(--muted);font-size:.85rem;text-align:center;padding:10px 20px 40px;max-width:900px;margin:0 auto}
@@ -106,6 +108,8 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:10px 20px 4
 @media print{.toolbar,.hero .orb,.next,.backdrop{display:none}.month{opacity:1;transform:none;break-inside:avoid;box-shadow:none}}
 </style>
 <link rel="stylesheet" href="../resource-nav.css">
+  <link rel="stylesheet" href="../deep-links.css">
+  <script src="../deep-links.js"></script>
 </head>
 <body>
 <nav class="lds-resource-nav" aria-label="Evidences of the True Church"><div class="lds-resource-nav__inner"><a class="lds-resource-nav__home" href="../"><span class="lds-resource-nav__mark" aria-hidden="true">E</span><span><strong>Evidences of the True Church</strong><small>Study resources</small></span></a></div></nav>
@@ -149,7 +153,7 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:10px 20px 4
       <a class="opt" id="oO365" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3" fill="#d83b01"/><text x="12" y="17" font-size="7" text-anchor="middle" fill="#fff" font-weight="700">365</text></svg>Microsoft 365</a>
       <button class="opt" id="oIcs"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3" fill="#555"/><path d="M12 8v7m-3-3 3 3 3-3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Apple / .ics file</button>
     </div>
-    <div class="foot"><button class="btn ghost" id="mClose">No, thanks</button></div>
+    <div class="foot"><span id="event-share-host"></span><button class="btn ghost" id="mClose">No, thanks</button></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -229,6 +233,7 @@ let query="";
 const chips=document.getElementById("chips");
 Object.entries(CATS).forEach(([k,c])=>{
   const b=document.createElement("button");b.className="chip";b.innerHTML=`<span class="dot" style="background:${c.color}"></span>${c.name}`;
+  b.dataset.category=k;
   b.setAttribute("aria-pressed","true");
   b.onclick=()=>{active.has(k)?active.delete(k):active.add(k);b.classList.toggle("off");b.setAttribute("aria-pressed",active.has(k));applyFilter();};
   chips.appendChild(b);
@@ -311,6 +316,7 @@ function openModal(ev){
   modal.style.setProperty("--c",CATS[ev.cat].hex);
   document.getElementById("mCat").textContent=CATS[ev.cat].name;
   document.getElementById("mTitle").textContent=ev.title;
+  document.querySelector('#modal [data-eot-for="modal"]')?.setAttribute("aria-label",`Copy link to ${ev.title}`);
   document.getElementById("mDate").textContent=fmtDate(ev.m,ev.d)+(ev.end!==ev.d?" – "+fmtDate(ev.m,ev.end):"");
   document.getElementById("mDesc").textContent=ev.desc;
   const l=links(ev);
@@ -320,6 +326,32 @@ function openModal(ev){
   bd.classList.add("open");document.getElementById("oGoogle").focus();
 }
 function closeModal(){bd.classList.remove("open");lastFocus&&lastFocus.focus();}
+EOTDeepLinks.addLinkButton(modal, {
+  host: document.getElementById("event-share-host"),
+  label: "Selected calendar event",
+  url: () => EOTDeepLinks.urlFor(`event/${cur.id}`)
+});
+EOTDeepLinks.configure({
+  resolve(id) {
+    const [route, rawEventId] = id.split("/");
+    if (route !== "event") return null;
+    const eventId = Number(rawEventId);
+    const event = EVENTS.find(item => item.id === eventId);
+    if (!event) return null;
+    active.add(event.cat);
+    query = "";
+    document.getElementById("q").value = "";
+    chips.querySelectorAll(".chip").forEach(chip => {
+      const category = chip.dataset.category;
+      chip.classList.toggle("off", !active.has(category));
+      chip.setAttribute("aria-pressed", active.has(category) ? "true" : "false");
+    });
+    applyFilter();
+    document.querySelector(`.ev[data-id="${event.id}"]`)?.scrollIntoView({ block: "center" });
+    openModal(event);
+    return modal;
+  }
+});
 document.getElementById("mClose").onclick=closeModal;
 bd.addEventListener("click",e=>{if(e.target===bd)closeModal();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&bd.classList.contains("open"))closeModal();});

@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../deep-links.css">
+<script src="../deep-links.js"></script>
 <title>2027 Latter-day Saint Liturgical Calendar Wheel</title>
 <meta name="description" content="An interactive 2027 Latter-day Saint liturgical calendar wheel with General Conference, Restoration anniversaries, the Christian year, biblical feasts, and add-to-calendar links.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e8dcc4' stroke='%238a7560' stroke-width='3'/%3E%3Cpath d='M32 32 L32 2 A30 30 0 0 1 58 17 Z' fill='%235f7a69'/%3E%3Cpath d='M32 32 L58 17 A30 30 0 0 1 58 47 Z' fill='%23c99a82'/%3E%3Cpath d='M32 32 L58 47 A30 30 0 0 1 32 62 Z' fill='%23cfd8de'/%3E%3Cpath d='M32 32 L32 62 A30 30 0 0 1 6 47 Z' fill='%238a5a3c'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23fbf7ee' stroke='%238a7560' stroke-width='2'/%3E%3Cpath d='M32 25v14M27 30h10' stroke='%23b0812b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -115,7 +117,7 @@ footer{max-width:900px;margin:0 auto;padding:22px 20px 34px;text-align:center;fo
 .opt{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;border:1px solid #e0d3b8;background:#f3ebda;color:#2b2219;text-decoration:none;font-weight:600;font-size:.9rem;cursor:pointer;font-family:inherit;transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .2s,background .2s}
 .opt:hover{transform:translateY(-2px);border-color:#5f7a69;background:#fff}
 .opt svg{width:22px;height:22px;flex:none}
-.modal .foot{display:flex;justify-content:flex-end;padding:0 24px 20px}
+.modal .foot{display:flex;justify-content:space-between;align-items:center;padding:0 24px 20px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(140px);background:#2b2219;color:#fbf7ee;padding:10px 18px;border-radius:12px;font-weight:600;transition:transform .5s cubic-bezier(.16,1,.3,1);z-index:200}
 .toast.show{transform:translateX(-50%) translateY(0)}
 @media (max-width:640px){.opts{grid-template-columns:1fr}.bar .in{justify-content:center}.brand{text-align:center;width:100%}}
@@ -123,6 +125,8 @@ footer{max-width:900px;margin:0 auto;padding:22px 20px 34px;text-align:center;fo
 @media print{.bar,.scene,.hint,.backdrop{display:none}body{background:#fff}details{box-shadow:none}}
 </style>
 <link rel="stylesheet" href="../resource-nav.css">
+  <link rel="stylesheet" href="../deep-links.css">
+  <script src="../deep-links.js"></script>
 </head>
 <body>
 <nav class="lds-resource-nav" aria-label="Evidences of the True Church"><div class="lds-resource-nav__inner"><a class="lds-resource-nav__home" href="../"><span class="lds-resource-nav__mark" aria-hidden="true">E</span><span><strong>Evidences of the True Church</strong><small>Study resources</small></span></a></div></nav>
@@ -202,7 +206,7 @@ footer{max-width:900px;margin:0 auto;padding:22px 20px 34px;text-align:center;fo
       <a class="opt" id="oO365" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3" fill="#d83b01"/><text x="12" y="17" font-size="7" text-anchor="middle" fill="#fff" font-weight="700">365</text></svg>Microsoft 365</a>
       <button class="opt" id="oIcs"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3" fill="#555"/><path d="M12 8v7m-3-3 3 3 3-3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Apple / .ics file</button>
     </div>
-    <div class="foot"><button class="btn ghost" id="mClose">No, thanks</button></div>
+    <div class="foot"><span id="event-share-host"></span><button class="btn ghost" id="mClose">No, thanks</button></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -460,7 +464,7 @@ document.addEventListener("keydown",ev=>{
 /* Chips */
 const chips=document.getElementById("chips");
 Object.entries(CATS).forEach(([k,c])=>{
-  const b=document.createElement("button");b.className="chip"+(c.on?"":" off");b.setAttribute("aria-pressed",c.on);
+  const b=document.createElement("button");b.className="chip"+(c.on?"":" off");b.dataset.category=k;b.setAttribute("aria-pressed",c.on);
   b.innerHTML=`<span class="dot" style="background:${c.fill}"></span>${c.name} <b>${ALL.filter(e=>e.cat===k).length}</b>`;
   b.onclick=()=>{
     if(c.on&&Object.values(CATS).filter(x=>x.on).length===1)return toast("Keep at least one category on");
@@ -512,6 +516,7 @@ function openModal(e){
   document.getElementById("modal").style.setProperty("--c",c.fill);top.classList.toggle("light",c.txt!=="#fff");
   document.getElementById("mCat").textContent=c.name;
   document.getElementById("mTitle").textContent=e.title;
+  document.querySelector('#modal [data-eot-for="modal"]')?.setAttribute("aria-label",`Copy link to ${e.title}`);
   document.getElementById("mDate").textContent=fmtDate(e.m,e.d)+(e.end!==e.d?" – "+fmtDate(e.m,e.end):"");
   document.getElementById("mDesc").textContent=e.desc;
   const l=links(e);
@@ -519,6 +524,32 @@ function openModal(e){
   bd.classList.add("open");document.getElementById("oGoogle").focus();
 }
 function closeModal(){bd.classList.remove("open");lastFocus&&lastFocus.focus&&lastFocus.focus();}
+EOTDeepLinks.addLinkButton(document.getElementById("modal"), {
+  host: document.getElementById("event-share-host"),
+  label: "Selected calendar event",
+  url: () => EOTDeepLinks.urlFor(`event/${cur.id}`)
+});
+EOTDeepLinks.configure({
+  resolve(id) {
+    const [route, rawEventId] = id.split("/");
+    if (route !== "event") return null;
+    const eventId = Number(rawEventId);
+    const event = ALL.find(item => item.id === eventId);
+    if (!event) return null;
+    if (!CATS[event.cat].on) {
+      CATS[event.cat].on = true;
+      const chip = chips.querySelector(`[data-category="${CSS.escape(event.cat)}"]`);
+      chip?.classList.remove("off");
+      chip?.setAttribute("aria-pressed", "true");
+      render();
+    }
+    const eventIndex = V.findIndex(item => item.id === event.id);
+    if (eventIndex < 0) return null;
+    select(eventIndex, false);
+    openModal(event);
+    return document.getElementById("modal");
+  }
+});
 document.getElementById("mClose").onclick=closeModal;
 bd.addEventListener("click",ev=>{if(ev.target===bd)closeModal();});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&bd.classList.contains("open"))closeModal();});

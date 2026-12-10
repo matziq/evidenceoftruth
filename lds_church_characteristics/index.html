@@ -174,6 +174,17 @@
     }
     .text-btn:hover { background: var(--chip-bg); }
     .cards { display: grid; gap: 16px; }
+    .card-wrap { position: relative; }
+    .card-wrap > .eot-link-btn {
+      position: absolute;
+      z-index: 2;
+      top: 13px;
+      right: 12px;
+      margin: 0;
+      color: var(--muted);
+      --eot-focus: var(--lds-blue);
+      --eot-accent: var(--lds-gold);
+    }
     .card {
       overflow: hidden;
       border: 1px solid var(--rule);
@@ -191,6 +202,7 @@
       cursor: pointer;
       list-style: none;
     }
+    .card > summary { padding-right: 56px; }
     summary::-webkit-details-marker { display: none; }
     summary:hover { background: color-mix(in srgb, var(--lds-gold) 8%, transparent); }
     .number {
@@ -279,6 +291,7 @@
       .container { padding: 18px 12px; }
       .controls { position: static; }
       summary { grid-template-columns: 34px 1fr auto; gap: 10px; padding: 15px 13px; }
+      .card > summary { padding-right: 48px; }
       .number { width: 32px; height: 32px; font-size: 13px; }
       .card-title { font-size: 15px; }
       .card-body { padding: 0 14px 16px; }
@@ -297,6 +310,8 @@
     }
   </style>
   <link rel="stylesheet" href="../resource-nav.css">
+  <link rel="stylesheet" href="../deep-links.css">
+  <script src="../deep-links.js"></script>
 </head>
 <body>
   <nav class="lds-resource-nav" aria-label="Evidences of the True Church">
@@ -665,7 +680,8 @@
 
     function render() {
       cards.innerHTML = entries.map((entry, index) => `
-        <details class="card" data-index="${index}">
+        <div class="card-wrap">
+        <details class="card" data-index="${index}" id="characteristic-${String(index + 1).padStart(2, "0")}">
           <summary>
             <span class="number">${index + 1}</span>
             <span class="title-wrap"><span class="category">${entry.category}</span><span class="card-title">${entry.title}</span></span>
@@ -678,7 +694,24 @@
             <div class="links">${entry.refs.flatMap(referenceChips).join("")}</div>
           </div>
         </details>
+        </div>
       `).join("");
+      cards.querySelectorAll(".card").forEach((card, index) => {
+        const entry = entries[index];
+        const base = card.id;
+        EOTDeepLinks.addLinkButton(card, {
+          host: card.parentElement,
+          label: `${index + 1}. ${entry.title}`
+        });
+        const statement = card.querySelector(".statement");
+        statement.id = `${base}-statement`;
+        EOTDeepLinks.addLinkButton(statement, { label: `${entry.title}: statement` });
+        const refs = card.querySelector(".links");
+        refs.id = `${base}-scriptures`;
+        EOTDeepLinks.addLinkButton(refs, {
+          label: `${entry.title}: scripture references`
+        });
+      });
     }
 
     [...new Set(entries.map(entry => entry.category))].sort().forEach(name => {
@@ -697,6 +730,7 @@
         const matches = (!query || searchIndex[index].includes(query)) &&
           (!selected || entries[index].category === selected);
         card.hidden = !matches;
+        card.parentElement.hidden = !matches;
         if (matches) visible++;
       });
       count.textContent = `${visible} ${visible === 1 ? "characteristic" : "characteristics"}`;
@@ -710,11 +744,20 @@
     }
 
     render();
+    EOTDeepLinks.configure({
+      reveal(target) {
+        const card = target.closest(".card");
+        if (!card || !card.parentElement.hidden) return;
+        search.value = "";
+        category.value = "";
+        filterCards();
+      }
+    });
     filterCards();
     search.addEventListener("input", filterCards);
     category.addEventListener("change", filterCards);
     document.getElementById("expand").addEventListener("click", () => {
-      document.querySelectorAll(".card:not([hidden])").forEach(card => card.open = true);
+      document.querySelectorAll(".card-wrap:not([hidden]) .card").forEach(card => card.open = true);
     });
     document.getElementById("collapse").addEventListener("click", () => {
       document.querySelectorAll(".card").forEach(card => card.open = false);

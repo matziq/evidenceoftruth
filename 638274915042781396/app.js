@@ -153,11 +153,20 @@
   function renderThreadList() {
     const visible = DATA.threads.filter((thread) => state.activeFilter === "All" || thread.category === state.activeFilter);
     $("#thread-list").innerHTML = visible.map((thread, index) => `
-      <button type="button" class="thread-item${thread.id === state.activeThread.id ? " is-active" : ""}" data-thread="${thread.id}">
-        <span class="thread-number">${String(index + 1).padStart(2, "0")}</span>
-        <span><small>${escapeHtml(thread.category)} · ${escapeHtml(thread.strength || "Direct")}</small><strong>${escapeHtml(thread.title)}</strong><em>${escapeHtml(thread.start)} → ${escapeHtml(thread.end)}</em></span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-      </button>`).join("");
+      <div class="thread-item-row">
+        <button type="button" class="thread-item${thread.id === state.activeThread.id ? " is-active" : ""}" id="thread-item-${escapeHtml(thread.id)}" data-thread="${escapeHtml(thread.id)}">
+          <span class="thread-number">${String(index + 1).padStart(2, "0")}</span>
+          <span><small>${escapeHtml(thread.category)} · ${escapeHtml(thread.strength || "Direct")}</small><strong>${escapeHtml(thread.title)}</strong><em>${escapeHtml(thread.start)} → ${escapeHtml(thread.end)}</em></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>`).join("");
+    $$(".thread-item", $("#thread-list")).forEach((button) => {
+      EOTDeepLinks.addLinkButton(button, {
+        where: "after",
+        label: DATA.threads.find((thread) => thread.id === button.dataset.thread)?.title || "Consistency thread",
+        url: () => EOTDeepLinks.urlFor(`thread/${button.dataset.thread}`)
+      });
+    });
   }
 
   function renderThread(thread) {
@@ -213,30 +222,52 @@
     const pairs = state.activeChiasm.pairs;
     for (const pair of pairs.filter((item) => !item.center)) {
       rows.push(`
-        <button class="chiasm-row tone-${pair.tone}${pair.key === state.activePair.key ? " is-active" : ""}" type="button" data-pair="${pair.key}" style="--depth:${pair.key.charCodeAt(0) - 64}">
-          <span class="chiasm-side left"><b>${pair.key}</b><span><small>${escapeHtml(pair.left)}</small>${escapeHtml(pair.theme)}</span></span>
-          <i></i>
-          <span class="chiasm-side right"><span><small>${escapeHtml(pair.right)}</small>${escapeHtml(pair.theme)}</span><b>${pair.key}′</b></span>
-        </button>`);
+        <div class="chiasm-pair-wrap" style="--depth:${pair.key.charCodeAt(0) - 64}">
+          <button class="chiasm-row tone-${pair.tone}${pair.key === state.activePair.key ? " is-active" : ""}" id="chiasm-pair-${state.activeChiasm.id}-${pair.key}" type="button" data-pair="${pair.key}">
+            <span class="chiasm-side left"><b>${pair.key}</b><span><small>${escapeHtml(pair.left)}</small>${escapeHtml(pair.theme)}</span></span>
+            <i></i>
+            <span class="chiasm-side right"><span><small>${escapeHtml(pair.right)}</small>${escapeHtml(pair.theme)}</span><b>${pair.key}′</b></span>
+          </button>
+        </div>`);
     }
     const center = pairs.find((item) => item.center);
     if (center) {
       rows.push(`
-        <button class="chiasm-center tone-${center.tone}${center.key === state.activePair.key ? " is-active" : ""}" type="button" data-pair="${center.key}">
-          <b>${center.key}</b>
-          <span><small>${escapeHtml(center.center)}</small>${escapeHtml(center.theme)}</span>
-        </button>`);
+        <div class="chiasm-pair-wrap chiasm-center-wrap">
+          <button class="chiasm-center tone-${center.tone}${center.key === state.activePair.key ? " is-active" : ""}" id="chiasm-pair-${state.activeChiasm.id}-${center.key}" type="button" data-pair="${center.key}">
+            <b>${center.key}</b>
+            <span><small>${escapeHtml(center.center)}</small>${escapeHtml(center.theme)}</span>
+          </button>
+        </div>`);
     }
     $("#chiasm-stack").innerHTML = rows.join("");
+    $$(".chiasm-pair-wrap", $("#chiasm-stack")).forEach((wrap) => {
+      const button = $("button[data-pair]", wrap);
+      EOTDeepLinks.addLinkButton(button, {
+        host: wrap,
+        label: `${state.activeChiasm.title}: pair ${button.dataset.pair}`,
+        url: () => EOTDeepLinks.urlFor(`chiasm/${state.activeChiasm.id}/${button.dataset.pair}`)
+      });
+    });
   }
 
   function renderChiasmSelector() {
     $("#chiasm-selector").innerHTML = DATA.chiasms.map((chiasm) => `
-      <button type="button" class="chiasm-select-button${chiasm.id === state.activeChiasm.id ? " is-active" : ""}" data-chiasm="${chiasm.id}">
-        <small>${escapeHtml(chiasm.reference)}</small>
-        <strong>${escapeHtml(chiasm.title)}</strong>
-        <span>${escapeHtml(chiasm.status)}</span>
-      </button>`).join("");
+      <div class="chiasm-select-wrap">
+        <button type="button" class="chiasm-select-button${chiasm.id === state.activeChiasm.id ? " is-active" : ""}" id="chiasm-select-${escapeHtml(chiasm.id)}" data-chiasm="${escapeHtml(chiasm.id)}">
+          <small>${escapeHtml(chiasm.reference)}</small>
+          <strong>${escapeHtml(chiasm.title)}</strong>
+          <span>${escapeHtml(chiasm.status)}</span>
+        </button>
+      </div>`).join("");
+    $$(".chiasm-select-wrap", $("#chiasm-selector")).forEach((wrap) => {
+      const button = $("button[data-chiasm]", wrap);
+      EOTDeepLinks.addLinkButton(button, {
+        host: wrap,
+        label: button.querySelector("strong").textContent,
+        url: () => EOTDeepLinks.urlFor(`chiasm/${button.dataset.chiasm}`)
+      });
+    });
   }
 
   function selectChiasm(chiasm) {
@@ -311,9 +342,10 @@
     $("#consistency-results").innerHTML = `
       <div class="catalog-grid">
         ${matches.map((entry) => {
+          const itemIndex = CONSISTENCIES.entries.indexOf(entry);
           const reference = firstConsistencyReference(entry.reference);
           return `
-            <article class="catalog-item consistency-item">
+            <article class="catalog-item consistency-item" id="consistency-item-${itemIndex + 1}">
               <span>Item ${entry.number} · Part ${entry.part}</span>
               <strong>${escapeHtml(entry.reference)}</strong>
               <div class="catalog-actions">
@@ -324,6 +356,14 @@
         }).join("")}
       </div>
       ${matches.length ? "" : `<div class="no-results"><strong>No documented reference sets match</strong><p>Try a book, chapter, or item number.</p></div>`}`;
+    $$(".consistency-item", $("#consistency-results")).forEach((card) => {
+      const itemIndex = Number(card.id.slice("consistency-item-".length)) - 1;
+      const entry = CONSISTENCIES.entries[itemIndex];
+      EOTDeepLinks.addLinkButton(card, {
+        label: `Consistency reference set ${entry.number}: ${entry.reference}`,
+        url: () => EOTDeepLinks.urlFor(`consistency/${itemIndex}`)
+      });
+    });
   }
 
   function firstCatalogReference(item) {
@@ -355,9 +395,10 @@
     $("#catalog-results").innerHTML = `
       <div class="catalog-grid">
         ${visible.map((entry) => {
+          const itemIndex = CATALOG.entries.indexOf(entry);
           const reference = firstCatalogReference(entry);
           return `
-            <article class="catalog-item">
+            <article class="catalog-item" id="catalog-item-${itemIndex + 1}">
               <span>${escapeHtml(entry.book)}</span>
               <strong>${escapeHtml(entry.reference)}</strong>
               <small>${entry.analyses > 1 ? `${entry.analyses} indexed analyses` : "1 indexed analysis"}</small>
@@ -367,6 +408,14 @@
       </div>
       ${visible.length < matches.length ? `<button class="load-more-button" type="button" data-load-catalog>Show ${Math.min(120, matches.length - visible.length).toLocaleString()} more</button>` : ""}
       ${matches.length ? "" : `<div class="no-results"><strong>No indexed proposals match</strong><p>Try a chapter number or another book.</p></div>`}`;
+    $$(".catalog-item:not(.consistency-item)", $("#catalog-results")).forEach((card) => {
+      const itemIndex = Number(card.id.slice("catalog-item-".length)) - 1;
+      const entry = CATALOG.entries[itemIndex];
+      EOTDeepLinks.addLinkButton(card, {
+        label: `Proposed passage: ${entry.book} ${entry.reference}`,
+        url: () => EOTDeepLinks.urlFor(`catalog/${itemIndex}`)
+      });
+    });
   }
 
   function populateReaderControls(book = "1 Nephi", chapter = 1) {
@@ -408,6 +457,14 @@
             <span>${highlightText(verse.text, query)}</span>
           </p>`).join("") : `<div class="no-results"><strong>No matching verses</strong><p>Try fewer or different words.</p></div>`}
       </div>`;
+    $$(".reader-verse", $("#scripture-reader")).forEach((verseNode) => {
+      const reference = verseNode.querySelector("[data-reference]").dataset.reference;
+      const parsed = parseReference(reference);
+      EOTDeepLinks.addLinkButton(verseNode, {
+        label: `Book of Mormon ${reference}`,
+        url: () => EOTDeepLinks.urlFor(`verse/${parsed.book}/${parsed.chapter}/${parsed.verse}`)
+      });
+    });
   }
 
   function renderReaderChapter(book, chapter, focusVerse = null) {
@@ -537,6 +594,92 @@
     });
   }
 
+  function configureDeepLinks() {
+    $$("[data-view-panel]").forEach((panel) => {
+      const view = panel.dataset.viewPanel;
+      const heading = $("h1, h2", panel);
+      EOTDeepLinks.addLinkButton(panel, {
+        host: heading || panel,
+        label: heading?.textContent.trim() || `${view} view`,
+        url: () => EOTDeepLinks.urlFor(`view/${view}`)
+      });
+    });
+
+    EOTDeepLinks.configure({
+      resolve(id) {
+        const [route, ...parts] = id.split("/");
+        if (route === "view" && ["home", "threads", "chiasmus", "reader"].includes(parts[0])) {
+          switchView(parts[0], false);
+          return document.getElementById(parts[0]);
+        }
+
+        if (route === "thread") {
+          const thread = DATA.threads.find((item) => item.id === parts[0]);
+          if (!thread) return null;
+          state.activeFilter = "All";
+          renderFilters();
+          renderThread(thread);
+          switchView("threads", false);
+          return document.getElementById(`thread-item-${thread.id}`);
+        }
+
+        if (route === "chiasm") {
+          const chiasm = DATA.chiasms.find((item) => item.id === parts[0]);
+          if (!chiasm) return null;
+          selectChiasm(chiasm);
+          switchView("chiasmus", false);
+          if (parts[1]) {
+            const pair = chiasm.pairs.find((item) => item.key === parts[1]);
+            if (!pair) return null;
+            renderPair(pair);
+            return document.getElementById(`chiasm-pair-${chiasm.id}-${pair.key}`);
+          }
+          return document.getElementById("chiasm-title");
+        }
+
+        if (route === "consistency") {
+          const itemIndex = Number(parts[0]);
+          const entry = Number.isInteger(itemIndex) && itemIndex >= 0 ? CONSISTENCIES.entries[itemIndex] : null;
+          if (!entry) return null;
+          state.consistencyPart = String(entry.part);
+          state.consistencyQuery = `item ${entry.number} ${entry.reference}`;
+          $("#consistency-part").value = state.consistencyPart;
+          $("#consistency-search").value = state.consistencyQuery;
+          renderConsistencyCatalog();
+          switchView("threads", false);
+          return document.getElementById(`consistency-item-${itemIndex + 1}`);
+        }
+
+        if (route === "catalog") {
+          const itemIndex = Number(parts[0]);
+          const entry = Number.isInteger(itemIndex) && itemIndex >= 0 ? CATALOG.entries[itemIndex] : null;
+          if (!entry) return null;
+          state.catalogBook = entry.book;
+          state.catalogQuery = entry.reference;
+          state.catalogLimit = 120;
+          $("#catalog-book").value = state.catalogBook;
+          $("#catalog-search").value = state.catalogQuery;
+          renderCatalog();
+          switchView("threads", false);
+          return document.getElementById(`catalog-item-${itemIndex + 1}`);
+        }
+
+        if (route === "verse" && parts.length === 3 && state.scripture) {
+          const reference = parseReference(`${parts[0]} ${parts[1]}:${parts[2]}`);
+          if (!reference || !getVerse(`${parts[0]} ${parts[1]}:${parts[2]}`)) return null;
+          switchView("reader", false);
+          renderReaderChapter(reference.book, reference.chapter, reference.verse);
+          return document.getElementById(`verse-${reference.book.replaceAll(" ", "-")}-${reference.chapter}-${reference.verse}`);
+        }
+        return null;
+      },
+      reveal(target) {
+        const panel = target.closest("[data-view-panel]");
+        if (panel) switchView(panel.dataset.viewPanel, false);
+      }
+    });
+  }
+
   renderFilters();
   renderThreadList();
   renderThread(state.activeThread);
@@ -547,5 +690,6 @@
   populateConsistencyParts();
   renderConsistencyCatalog();
   bindEvents();
+  configureDeepLinks();
   loadScripture();
 })();

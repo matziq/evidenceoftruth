@@ -333,7 +333,7 @@
     .prophet-button {
       width: 100%;
       min-height: 62px;
-      padding: 10px 38px 10px 14px;
+      padding: 10px 52px 10px 14px;
       border: 1px solid var(--cp-border);
       border-radius: .625rem;
       background: var(--cp-surface);
@@ -341,6 +341,16 @@
       cursor: pointer;
       text-align: left;
       transition: border-color .15s, transform .15s, background .15s;
+    }
+    .timeline-item > .eot-link-btn {
+      position: absolute;
+      z-index: 2;
+      top: 15px;
+      right: 40px;
+      margin: 0;
+      color: var(--cp-text-muted);
+      --eot-focus: var(--cp-link);
+      --eot-accent: var(--cp-accent);
     }
     .prophet-button::after {
       content: "\2192";
@@ -594,6 +604,8 @@
       .detail-panel.updating .detail-content { animation: none; }
     }
   </style>
+  <link rel="stylesheet" href="../deep-links.css">
+  <script src="../deep-links.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -961,6 +973,11 @@
             <span class="prophet-name">${prophet.name}</span>
             <span class="prophet-role">${prophet.role}</span>
           </button>`;
+        item.id = `prophet-timeline-${prophet.id}`;
+        EOTDeepLinks.addLinkButton(item, {
+          label: `the ${prophet.name} timeline entry`,
+          url: deepUrl(`prophet/${prophet.id}`)
+        });
         timeline.appendChild(item);
       });
     }
@@ -1007,26 +1024,38 @@
       ).join("");
       detailContent.innerHTML = `
         <p class="detail-era">${prophet.people} &middot; ${prophet.era}</p>
-        <h2>${prophet.name}</h2>
+        <h2 id="prophet-${id}">${prophet.name}</h2>
         <p class="detail-dates">${prophet.dates}</p>
         <div class="fact-grid">
           <div class="fact"><span class="fact-label">Lineage</span>${prophet.lineage}</div>
           <div class="fact"><span class="fact-label">Calling</span>${prophet.role}</div>
         </div>
-        <section class="detail-section">
+        <section class="detail-section" id="prophet-${id}-known">
           <h3>Known for</h3>
           <p>${prophet.known}</p>
         </section>
-        <section class="detail-section">
+        <section class="detail-section" id="prophet-${id}-words">
           <h3>Notable words</h3>
           <blockquote>&ldquo;${prophet.quote}&rdquo;<span class="quote-ref"><a href="${scriptureUrl(prophet.quoteRef)}" target="_blank" rel="noopener">${prophet.quoteRef} &rarr;</a></span></blockquote>
         </section>
-        <section class="detail-section">
+        <section class="detail-section" id="prophet-${id}-record">
           <h3>Study in the record</h3>
           <ul class="scripture-links">${scriptureLinks}</ul>
         </section>`;
       detailPlaceholder.hidden = true;
       detailContent.hidden = false;
+      EOTDeepLinks.addLinkButton(detailContent.querySelector("h2"), {
+        label: prophet.name,
+        url: deepUrl(`prophet/${id}`)
+      });
+      [["known", "Known for"], ["words", "Notable words"], ["record", "Study in the record"]].forEach(([key, label]) => {
+        const section = document.getElementById(`prophet-${id}-${key}`);
+        EOTDeepLinks.addLinkButton(section, {
+          host: section.querySelector("h3"),
+          label: `${prophet.name}: ${label}`,
+          url: deepUrl(`prophet/${id}/${key}`)
+        });
+      });
       detailPanel.classList.remove("updating");
       void detailPanel.offsetWidth;
       detailPanel.classList.add("updating", "open");
@@ -1046,6 +1075,26 @@
       zoomRange.value = level;
       timeline.style.setProperty("--timeline-gap", [4, 12, 24, 40, 64][level] + "px");
     }
+
+    function deepUrl(route) {
+      const url = new URL(window.location.href);
+      url.hash = route.split("/").map(encodeURIComponent).join("/");
+      return url.href;
+    }
+
+    EOTDeepLinks.configure({
+      resolve(route) {
+        const match = route.match(/^prophet\/([a-z0-9-]+)(?:\/(known|words|record))?$/);
+        if (!match || !prophets.some((prophet) => prophet.id === match[1])) return null;
+        searchInput.value = "";
+        peopleFilter.value = "";
+        filterTimeline();
+        renderDetails(match[1]);
+        return match[2]
+          ? document.getElementById(`prophet-${match[1]}-${match[2]}`)
+          : document.getElementById(`prophet-${match[1]}`);
+      }
+    });
 
     buildTimeline();
     filterTimeline();

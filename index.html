@@ -108,6 +108,8 @@
     }
   </style>
   <link rel="stylesheet" href="./collections.css">
+  <link rel="stylesheet" href="./deep-links.css">
+  <script src="./deep-links.js"></script>
 </head>
 <body>
   <header class="site-header"><div class="header-inner"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">E</span><span><strong>Evidences of the True Church</strong><small>Study resources</small></span></a></div></header>
@@ -128,5 +130,17 @@
     </ul>
   </main>
   <footer><a href="./">&larr; All collections</a><span>Evidences of the True Church</span></footer>
+  <script>
+    (() => {
+      const list = document.querySelector(".resource-list");
+      const cards = [...list.querySelectorAll(":scope > li")];
+      const titleOf = (li) => li.querySelector("strong").textContent.trim();
+      EOTDeepLinks.assignIds(cards, { text: titleOf });
+      list.classList.add("has-link-btns");
+      for (const li of cards) {
+        EOTDeepLinks.addLinkButton(li, { label: titleOf(li), url: li.querySelector("a.resource-card").href });
+      }
+    })();
+  </script>
 </body>
 </html>

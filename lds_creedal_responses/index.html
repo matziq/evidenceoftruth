@@ -232,9 +232,21 @@
         }
 
         .topic-card {
+            position: relative;
             margin-bottom: 16px;
             overflow: hidden;
             scroll-margin-top: 150px;
+        }
+
+        .topic-card > .topic-card-link {
+            position: absolute;
+            z-index: 2;
+            top: 14px;
+            right: 12px;
+            margin: 0;
+            color: var(--cp-text-muted);
+            --eot-focus: var(--cp-accent);
+            --eot-accent: var(--cp-accent);
         }
 
         .card-head {
@@ -246,7 +258,7 @@
             border: 0;
             background: var(--cp-surface);
             color: var(--cp-text);
-            padding: 16px 18px;
+            padding: 16px 58px 16px 18px;
             text-align: left;
             cursor: pointer;
         }
@@ -317,6 +329,7 @@
         }
 
         details {
+            position: relative;
             border: 1px solid var(--cp-border);
             background: var(--cp-bg-elevated);
             border-radius: 0.625rem;
@@ -326,9 +339,20 @@
 
         summary {
             cursor: pointer;
-            padding: 11px 13px;
+            padding: 11px 52px 11px 13px;
             font-weight: 760;
             color: var(--cp-text);
+        }
+
+        .topic-card details > .eot-link-btn {
+            position: absolute;
+            z-index: 1;
+            top: 4px;
+            right: 6px;
+            margin: 0;
+            color: var(--cp-text-muted);
+            --eot-focus: var(--cp-accent);
+            --eot-accent: var(--cp-accent);
         }
 
         summary:hover {
@@ -406,6 +430,8 @@
         }
     </style>
     <link rel="stylesheet" href="../resource-nav.css" />
+  <link rel="stylesheet" href="../deep-links.css">
+  <script src="../deep-links.js"></script>
 </head>
 
 <body>
@@ -661,10 +687,10 @@
       ${chevron}
     </button>
     <div class="card-body">
-      <details open><summary>The claim / criticism</summary><div class="detail-body"><p class="quote">${linkRefs(t.claim)}</p></div></details>
-      <details open><summary>Latter-day Saint response</summary><div class="detail-body">${t.response.map(p => `<p>${linkRefs(p)}</p>`).join("")}<ul>${t.bullets.map(b => `<li>${linkRefs(b)}</li>`).join("")}</ul></div></details>
-      <details><summary>Scripture links</summary><div class="detail-body"><div class="chips">${t.scriptures.map(x => `<a class="chip" href="${x.url}" target="_blank" rel="noopener">${x.ref}</a>`).join("")}</div></div></details>
-      <details><summary>Sources and further study</summary><div class="detail-body"><div class="sources">${t.sources.map(x => `<div class="source-item">↗ <a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></div>`).join("")}</div></div></details>
+      <details id="${t.id}-claim" open><summary>The claim / criticism</summary><div class="detail-body"><p class="quote">${linkRefs(t.claim)}</p></div></details>
+      <details id="${t.id}-response" open><summary>Latter-day Saint response</summary><div class="detail-body">${t.response.map(p => `<p>${linkRefs(p)}</p>`).join("")}<ul>${t.bullets.map(b => `<li>${linkRefs(b)}</li>`).join("")}</ul></div></details>
+      <details id="${t.id}-scriptures"><summary>Scripture links</summary><div class="detail-body"><div class="chips">${t.scriptures.map(x => `<a class="chip" href="${x.url}" target="_blank" rel="noopener">${x.ref}</a>`).join("")}</div></div></details>
+      <details id="${t.id}-sources"><summary>Sources and further study</summary><div class="detail-body"><div class="sources">${t.sources.map(x => `<div class="source-item">↗ <a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></div>`).join("")}</div></div></details>
     </div>
   </article>`;
         }
@@ -683,10 +709,39 @@
                 return "";
             }).join("");
             cards.innerHTML = html || '<div class="notice empty">No matching topics. Try clearing the search or source filter.</div>';
+            cards.querySelectorAll(".topic-card").forEach(card => {
+                const topic = topics.find(item => item.id === card.id);
+                EOTDeepLinks.addLinkButton(card, {
+                    label: topic.title,
+                    className: "topic-card-link"
+                });
+                card.querySelectorAll("details").forEach(detail => {
+                    EOTDeepLinks.addLinkButton(detail, {
+                        label: `${topic.title}: ${detail.querySelector("summary").textContent.trim()}`
+                    });
+                });
+            });
             count.textContent = `Showing ${shown} of ${topics.length} topics`;
         }
         buildFilters();
         render();
+        EOTDeepLinks.configure({
+            resolve(id) {
+                const topic = topics.find(item => id === item.id || id.startsWith(`${item.id}-`));
+                if (!topic) return null;
+                searchInput.value = "";
+                traditionSelect.value = "";
+                render();
+                return document.getElementById(id);
+            },
+            reveal(target) {
+                const card = target.closest(".topic-card");
+                if (card) {
+                    card.classList.add("open");
+                    card.querySelector(".card-head")?.setAttribute("aria-expanded", "true");
+                }
+            }
+        });
         cards.addEventListener("click", e => {
             const btn = e.target.closest(".card-head");
             if (!btn) return;

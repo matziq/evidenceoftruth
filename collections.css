@@ -113,3 +113,15 @@ footer a { color: var(--cp-link); }
   html { scroll-behavior: auto; }
   .resource-card { transition: none; }
 }
+.resource-list > li { position: relative; }
+.resource-list > li > .eot-link-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  margin: 0;
+  color: var(--cp-text-muted);
+  --eot-focus: var(--cp-link);
+  --eot-accent: var(--cp-accent);
+}
+.resource-list.has-link-btns .resource-card { padding-right: 48px; }
+.resource-list > li.eot-target { outline-offset: 4px; border-radius: 18px; }

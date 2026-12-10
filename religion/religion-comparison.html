@@ -492,6 +492,8 @@
   }
 </style>
 <link rel="stylesheet" href="../resource-nav.css">
+  <link rel="stylesheet" href="../deep-links.css">
+  <script src="../deep-links.js"></script>
 </head>
 <body>
 <nav class="lds-resource-nav" aria-label="Evidences of the True Church">
@@ -505,7 +507,7 @@
 <header>
   <div class="header-inner">
     <div class="header-text">
-      <h1>A Comparison of World Religions &amp; Christian Traditions</h1>
+      <h1 id="page-title">A Comparison of World Religions &amp; Christian Traditions</h1>
       <p>Centered on the doctrine of The Church of Jesus Christ of Latter-day Saints — <span class="hover-hint">hover</span><span class="tap-hint">tap</span> any underlined term for a definition.</p>
     </div>
     <div class="header-actions">
@@ -522,7 +524,7 @@
 </header>
 
 <div class="container">
-  <div class="controls">
+  <div class="controls" id="controls-panel">
     <div class="control-row">
       <div class="control-group">
         <label for="left-select">Left Comparison</label>
@@ -1271,7 +1273,7 @@ function renderReligionCard(key) {
   const cls = r.isLDS ? 'religion-card lds-card' : 'religion-card';
   const distinct = r.distinct ? `<div class="lds-distinct"><strong>LDS contrast:</strong> ${markupTerms(r.distinct)}</div>` : '';
   return `
-    <div class="${cls}">
+    <div class="${cls}" id="religion-${key}">
       <div class="card-header">
         <h2 class="religion-name">${r.name}</h2>
         <div class="religion-meta">
@@ -1281,19 +1283,19 @@ function renderReligionCard(key) {
         </div>
       </div>
       <div class="card-body">
-        <div class="category">
+        <div class="category" id="religion-${key}-theology">
           <h3>Core Theology</h3>
           <p>${markupTerms(r.theology)}</p>
         </div>
-        <div class="category">
+        <div class="category" id="religion-${key}-scripture">
           <h3>Scripture &amp; Authority</h3>
           <p>${markupTerms(r.scripture)}</p>
         </div>
-        <div class="category">
+        <div class="category" id="religion-${key}-salvation">
           <h3>Salvation &amp; Afterlife</h3>
           <p>${markupTerms(r.salvation)}</p>
         </div>
-        <div class="category">
+        <div class="category" id="religion-${key}-practices">
           <h3>Practices &amp; Ordinances</h3>
           <p>${markupTerms(r.practices)}</p>
         </div>
@@ -1365,8 +1367,9 @@ function populateTopicSelect() {
 }
 
 function renderTopicView(axis) {
+  const axisSlug = EOTDeepLinks.slugify(axis);
   summaryBox.innerHTML = `
-    <div class="topic-banner">
+    <div class="topic-banner" id="axis-${axisSlug}">
       <div class="topic-banner-head">
         <h2>By Topic: ${escapeHtml(axis)}</h2>
         <div class="sub">${escapeHtml(TOPIC_DESCRIPTIONS[axis] || '')}</div>
@@ -1381,7 +1384,7 @@ function renderTopicView(axis) {
     const value = (r.axes && r.axes[axis]) || '—';
     const cls = r.isLDS ? 'topic-card lds-card' : 'topic-card';
     return `
-      <div class="${cls}">
+      <div class="${cls}" id="topic-${axisSlug}-${k}">
         <div class="t-name">${escapeHtml(r.name)}</div>
         <div class="t-meta">${escapeHtml(r.founded || '')}${r.adherents ? ' · ' + escapeHtml(r.adherents) : ''}</div>
         <div class="t-axis">${escapeHtml(axis)}</div>
@@ -1427,7 +1430,7 @@ function renderSummary(keys) {
       <div class="summary-section agree">
         <div class="summary-section-title">Where they agree</div>`;
     agree.forEach(item => {
-      html += `<div class="summary-row"><strong>${escapeHtml(item.axis)}:</strong> ${escapeHtml(item.value)}</div>`;
+      html += `<div class="summary-row" id="summary-axis-${EOTDeepLinks.slugify(item.axis)}"><strong>${escapeHtml(item.axis)}:</strong> ${escapeHtml(item.value)}</div>`;
     });
     html += `</div>`;
   }
@@ -1440,7 +1443,7 @@ function renderSummary(keys) {
       const rows = item.values.map((v, i) =>
         `<div class="av"><span class="av-name">${escapeHtml(names[i])}:</span><span>${escapeHtml(v)}</span></div>`
       ).join('');
-      html += `<div class="summary-row"><strong>${escapeHtml(item.axis)}</strong><div class="axis-values">${rows}</div></div>`;
+      html += `<div class="summary-row" id="summary-axis-${EOTDeepLinks.slugify(item.axis)}"><strong>${escapeHtml(item.axis)}</strong><div class="axis-values">${rows}</div></div>`;
     });
     html += `</div>`;
   }
@@ -1461,6 +1464,7 @@ function render() {
     rightSelect.disabled = true;
     ldsCheckbox.disabled = true;
     renderTopicView(topic);
+    decorateDynamicLinks();
     return;
   }
   controlsEl.classList.remove('topic-mode');
@@ -1480,6 +1484,37 @@ function render() {
   }
   renderSummary(keys);
   comparison.innerHTML = keys.map(renderReligionCard).join('');
+  decorateDynamicLinks();
+}
+
+function decorateDynamicLinks() {
+  summaryBox.querySelectorAll(".summary-row[id^='summary-axis-']").forEach(row => {
+    EOTDeepLinks.addLinkButton(row, {
+      label: `${row.querySelector("strong")?.textContent || "Comparison"} axis`,
+      url: () => EOTDeepLinks.urlFor(row.id.replace(/^summary-/, ""))
+    });
+  });
+  summaryBox.querySelectorAll(".topic-banner[id^='axis-']").forEach(banner => {
+    EOTDeepLinks.addLinkButton(banner, { label: banner.querySelector("h2")?.textContent || "Comparison topic" });
+  });
+  comparison.querySelectorAll(".religion-card").forEach(card => {
+    EOTDeepLinks.addLinkButton(card, {
+      host: card.querySelector(".card-header"),
+      label: card.querySelector(".religion-name")?.textContent || "Religion comparison"
+    });
+    card.querySelectorAll(".category").forEach(category => {
+      const heading = category.querySelector("h3");
+      EOTDeepLinks.addLinkButton(category, {
+        host: heading,
+        label: `${card.querySelector(".religion-name")?.textContent || "Religion"}: ${heading?.textContent || "section"}`
+      });
+    });
+  });
+  comparison.querySelectorAll(".topic-card").forEach(card => {
+    EOTDeepLinks.addLinkButton(card, {
+      label: `${card.querySelector(".t-name")?.textContent || "Religion"}: ${card.querySelector(".t-axis")?.textContent || "topic"}`
+    });
+  });
 }
 
 function syncControlsForLDSMode() {
@@ -1499,6 +1534,35 @@ function syncControlsForLDSMode() {
 populateSelects();
 populateTopicSelect();
 render();
+EOTDeepLinks.addLinkButton(document.getElementById("page-title"), { label: "Religion comparison title" });
+EOTDeepLinks.addLinkButton(document.getElementById("controls-panel"), { label: "Comparison controls" });
+EOTDeepLinks.addLinkButton(summaryBox, { label: "Comparison summary" });
+EOTDeepLinks.addLinkButton(comparison, { label: "Comparison results" });
+EOTDeepLinks.configure({
+  resolve(id) {
+    const axis = COMPARE_AXES.find(item =>
+      id === `axis-${EOTDeepLinks.slugify(item)}` ||
+      id.startsWith(`topic-${EOTDeepLinks.slugify(item)}-`)
+    );
+    if (axis) {
+      topicSelect.value = axis;
+      render();
+      return document.getElementById(id);
+    }
+
+    const key = Object.keys(religions).find(item =>
+      id === `religion-${item}` || id.startsWith(`religion-${item}-`)
+    );
+    if (!key) return null;
+    topicSelect.value = "";
+    ldsCheckbox.checked = false;
+    syncControlsForLDSMode();
+    leftSelect.value = "lds";
+    rightSelect.value = key === "lds" ? "catholic" : key;
+    render();
+    return document.getElementById(id);
+  }
+});
 
 leftSelect.addEventListener('change', render);
 rightSelect.addEventListener('change', render);

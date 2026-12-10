@@ -497,6 +497,17 @@
       text-align: left;
       transition: border-color .2s, transform .2s, background .2s;
     }
+    .topic-card-wrap { position: relative; }
+    .topic-card-wrap > .topic-card { width: 100%; height: 100%; padding-right: 58px; }
+    .topic-card-wrap > .eot-link-btn {
+      position: absolute;
+      top: 14px;
+      right: 12px;
+      margin: 0;
+      color: var(--cp-text-muted);
+      --eot-focus: var(--cp-accent);
+      --eot-accent: var(--cp-accent);
+    }
     .topic-card:hover {
       border-color: var(--cp-gold);
       background: var(--cp-bg-elevated);
@@ -605,6 +616,7 @@
     .page-range a { font-size: .86rem; font-weight: 700; }
     .issue-list { display: grid; gap: 14px; }
     .issue-card {
+      position: relative;
       border: 1px solid var(--cp-border);
       border-radius: 16px;
       overflow: hidden;
@@ -621,7 +633,18 @@
       align-items: center;
       padding: 17px 20px;
       cursor: pointer;
+      padding-right: 58px;
       list-style: none;
+    }
+    .issue-card > .eot-link-btn {
+      position: absolute;
+      z-index: 1;
+      top: 10px;
+      right: 12px;
+      margin: 0;
+      color: var(--cp-text-muted);
+      --eot-focus: var(--cp-accent);
+      --eot-accent: var(--cp-accent);
     }
     .issue-card summary::-webkit-details-marker { display: none; }
     .issue-card summary:hover { background: var(--cp-gold-soft); }
@@ -686,6 +709,10 @@
       padding: 10px 16px;
       background: var(--cp-bg-elevated);
     }
+    .issue-card .position { position: relative; padding-right: 44px; }
+    .issue-card .position > .eot-link-btn { position: absolute; top: 8px; right: 6px; margin: 0; color: var(--cp-text-muted); --eot-focus: var(--cp-accent); --eot-accent: var(--cp-accent); }
+    .issue-source { position: relative; padding-right: 42px; }
+    .issue-source > .eot-link-btn { position: absolute; top: 0; right: 0; margin: 0; color: var(--cp-text-muted); --eot-focus: var(--cp-accent); --eot-accent: var(--cp-accent); }
     .issue-source a { font-size: .8rem; font-weight: 700; }
     .detail-footer {
       display: flex;
@@ -1168,6 +1195,7 @@
       .issue-content { grid-template-columns: 1fr; }
       .position + .position { border-left: 0; border-top: 1px solid var(--cp-border); }
       .issue-card summary { grid-template-columns: auto 1fr; }
+      .topic-card-wrap > .topic-card { padding-right: 58px; }
       .summary-meta { grid-column: 2; justify-content: space-between; }
       .about-grid { grid-template-columns: 1fr; }
       .perspective { grid-column: auto; }
@@ -1192,6 +1220,8 @@
     }
   </style>
   <link rel="stylesheet" href="../resource-nav.css">
+  <link rel="stylesheet" href="../deep-links.css">
+  <script src="../deep-links.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to the topic explorer</a>
@@ -1760,6 +1790,28 @@
           ${next ? `<button class="chapter-nav-button" type="button" data-read-page="${next.start}"><small>Next chapter</small><strong>${escapeHtml(next.title)} →</strong></button>` : "<span></span>"}
         </nav>`;
 
+      readerContent.querySelectorAll(".letter-page").forEach(pageCard => {
+        const pageNumber = Number(pageCard.id.replace("letter-page-", ""));
+        EOTDeepLinks.addLinkButton(pageCard, {
+          host: pageCard.querySelector(".letter-page-header"),
+          label: `Letter page ${pageNumber}`,
+          url: () => EOTDeepLinks.urlFor(`read/${pageNumber}`)
+        });
+        const targets = pageCard.querySelectorAll(".page-body h2, .page-body h3, .page-body h4, .page-body h5, .page-body h6, .page-body details, .page-body section");
+        EOTDeepLinks.assignIds(targets, {
+          prefix: `letter-page-${pageNumber}-`,
+          text: target => target.matches("details") ? target.querySelector("summary")?.textContent : target.textContent
+        });
+        targets.forEach(target => {
+          EOTDeepLinks.addLinkButton(target, {
+            label: target.matches("details")
+              ? target.querySelector("summary")?.textContent.trim() || `Page ${pageNumber} section`
+              : target.textContent.trim(),
+            url: () => EOTDeepLinks.urlFor(`read/${pageNumber}/${target.id}`)
+          });
+        });
+      });
+
       requestAnimationFrame(() => {
         document.getElementById(`letter-page-${pageNumber}`)?.scrollIntoView({ block: "start" });
       });
@@ -1768,12 +1820,12 @@
     function currentRoute() {
       const raw = location.hash.replace(/^#/, "");
       if (raw.startsWith("topic/")) {
-        const [, topicId, issueId] = raw.split("/");
-        return { view: "topic", topicId, issueId };
+        const [, topicId, issueId, issueSection] = raw.split("/");
+        return { view: "topic", topicId, issueId, issueSection };
       }
       if (raw.startsWith("read/")) {
-        const [, pageNumber] = raw.split("/");
-        return { view: "read", pageNumber };
+        const [, pageNumber, targetId] = raw.split("/");
+        return { view: "read", pageNumber, targetId };
       }
       if (raw === "about") return { view: "about" };
       if (raw === "explore") return { view: "explore" };
@@ -1813,27 +1865,37 @@
               const directMatches = query
                 ? topic.issues.filter(issue => [issue.title, issue.criticism, issue.response].join(" ").toLowerCase().includes(query)).length
                 : topic.issues.length;
-              return `<button class="topic-card" type="button" data-topic="${topic.id}">
-                <span class="topic-number">${String(index).padStart(2, "0")}</span>
-                <h3>${escapeHtml(topic.title)}</h3>
-                <p>${escapeHtml(topic.summary)}</p>
-                <span class="topic-meta">
-                  <span>${query && directMatches ? `${directMatches} matching` : `${topic.issues.length} questions`}</span>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
-                </span>
-              </button>`;
+              return `<div class="topic-card-wrap">
+                <button class="topic-card" id="topic-card-${topic.id}" type="button" data-topic="${topic.id}">
+                  <span class="topic-number">${String(index).padStart(2, "0")}</span>
+                  <h3>${escapeHtml(topic.title)}</h3>
+                  <p>${escapeHtml(topic.summary)}</p>
+                  <span class="topic-meta">
+                    <span>${query && directMatches ? `${directMatches} matching` : `${topic.issues.length} questions`}</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+                  </span>
+                </button>
+              </div>`;
             }).join("")}
           </div>
         </section>`;
       }).join("");
       catalogView.innerHTML = html || `<div class="empty-state"><strong>No matching topics.</strong><br>Try a broader term or clear the search.</div>`;
+      catalogView.querySelectorAll(".topic-card").forEach(card => {
+        const topic = topics.find(item => item.id === card.dataset.topic);
+        EOTDeepLinks.addLinkButton(card, {
+          host: card.parentElement,
+          label: topic.title,
+          url: () => EOTDeepLinks.urlFor(`topic/${topic.id}`)
+        });
+      });
     }
 
     function renderDetail(topic, issueId) {
       const query = searchInput.value.trim().toLowerCase();
-      let issues = topic.issues;
+      let issues = topic.issues.map((issue, index) => ({ issue, index }));
       if (query) {
-        const direct = issues.filter(issue =>
+        const direct = issues.filter(({ issue }) =>
           [issue.title, issue.criticism, issue.response].join(" ").toLowerCase().includes(query)
         );
         if (direct.length) issues = direct;
@@ -1860,7 +1922,7 @@
           </div>
         </div>
         <div class="issue-list">
-          ${issues.map((issue, index) => `
+          ${issues.map(({ issue, index }) => `
             <details class="issue-card" id="${topic.id}-${index + 1}" data-issue="${index + 1}" ${issueId === String(index + 1) ? "open" : ""}>
               <summary>
                 <span class="issue-index">${String(index + 1).padStart(2, "0")}</span>
@@ -1868,15 +1930,15 @@
                 <span class="summary-meta"><span>Page ${issue.p}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
               </summary>
               <div class="issue-content">
-                <section class="position criticism">
+                <section class="position criticism" id="${topic.id}-${index + 1}-criticism" data-share-part="criticism">
                   <span class="position-label"><i></i>The criticism</span>
                   <p>${escapeHtml(issue.criticism)}</p>
                 </section>
-                <section class="position response">
+                <section class="position response" id="${topic.id}-${index + 1}-response" data-share-part="response">
                   <span class="position-label"><i></i>The letter's response</span>
                   <p>${escapeHtml(issue.response)}</p>
                 </section>
-                <div class="issue-source"><a href="#read/${issue.p}">Read the full passage in the site reader →</a></div>
+                <div class="issue-source" id="${topic.id}-${index + 1}-source" data-share-part="source"><a href="#read/${issue.p}">Read the full passage in the site reader →</a></div>
               </div>
             </details>
           `).join("")}
@@ -1885,6 +1947,20 @@
           <span>Summaries preserve the author's argument; the complete in-site reader includes full context and notes.</span>
           <button class="secondary-button" type="button" data-back>Return to all topics</button>
         </div>`;
+      detailView.querySelectorAll(".issue-card").forEach(card => {
+        const index = Number(card.dataset.issue);
+        const issue = topic.issues[index - 1];
+        EOTDeepLinks.addLinkButton(card, {
+          label: `${topic.title}: ${issue.title}`,
+          url: () => EOTDeepLinks.urlFor(`topic/${topic.id}/${index}`)
+        });
+        card.querySelectorAll("[data-share-part]").forEach(section => {
+          EOTDeepLinks.addLinkButton(section, {
+            label: `${issue.title}: ${section.dataset.sharePart}`,
+            url: () => EOTDeepLinks.urlFor(`topic/${topic.id}/${index}/${section.dataset.sharePart}`)
+          });
+        });
+      });
 
       if (issueId) {
         requestAnimationFrame(() => {
@@ -1927,6 +2003,48 @@
         window.scrollTo({ top: 0, behavior: options.instant ? "auto" : "smooth" });
       }
     }
+
+    EOTDeepLinks.addLinkButton(homeView, {
+      host: homeView.querySelector("h1"),
+      label: "Light and Truth Letter home",
+      url: () => EOTDeepLinks.urlFor("home")
+    });
+    EOTDeepLinks.addLinkButton(exploreView, {
+      host: document.getElementById("explore-heading"),
+      label: "Letter topics",
+      url: () => EOTDeepLinks.urlFor("explore")
+    });
+    EOTDeepLinks.addLinkButton(aboutView, {
+      host: document.getElementById("about-heading"),
+      label: "About the letter guide",
+      url: () => EOTDeepLinks.urlFor("about")
+    });
+    EOTDeepLinks.configure({
+      resolve(id) {
+        const [route, first, second, third] = id.split("/");
+        if (route === "topic") {
+          const topic = topics.find(item => item.id === first);
+          if (!topic) return null;
+          if (second) {
+            const issueIndex = Number(second);
+            if (!Number.isInteger(issueIndex) || issueIndex < 1 || issueIndex > topic.issues.length) return null;
+          }
+          searchInput.value = "";
+          clearSearch.hidden = true;
+          renderRoute({ preserveScroll: true, instant: true });
+          if (third) return document.getElementById(`${topic.id}-${second}-${third}`);
+          if (second) return document.getElementById(`${topic.id}-${second}`);
+          return detailView;
+        }
+        if (route === "read") {
+          const page = Number(first);
+          if (!Number.isInteger(page) || page < 1 || page > 235) return null;
+          renderRoute({ preserveScroll: true, instant: true });
+          return second ? document.getElementById(second) : document.getElementById(`letter-page-${page}`);
+        }
+        return null;
+      }
+    });
 
     function navigate(view) {
       location.hash = view;

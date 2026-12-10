@@ -53,6 +53,8 @@
     }
   </style>
   <link rel="stylesheet" href="../collections.css">
+  <link rel="stylesheet" href="../deep-links.css">
+  <script src="../deep-links.js"></script>
   <style>
     .resource-topic { color: var(--cp-text-muted); }
     .brand-mark { flex-shrink: 0; }
@@ -90,5 +92,17 @@
     </ul>
   </main>
   <footer><a href="../">&larr; All collections</a><span>Evidences of the True Church</span></footer>
+  <script>
+    (() => {
+      const list = document.querySelector(".resource-list");
+      const cards = [...list.querySelectorAll(":scope > li")];
+      const titleOf = (li) => li.querySelector("strong").textContent.trim();
+      EOTDeepLinks.assignIds(cards, { text: titleOf });
+      list.classList.add("has-link-btns");
+      for (const li of cards) {
+        EOTDeepLinks.addLinkButton(li, { label: titleOf(li), url: li.querySelector("a.resource-card").href });
+      }
+    })();
+  </script>
 </body>
 </html>

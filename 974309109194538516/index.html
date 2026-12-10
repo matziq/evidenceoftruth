@@ -275,6 +275,7 @@
         }
 
         .crit-card {
+            position: relative;
             background: linear-gradient(180deg, var(--card-grad-start), var(--card-grad-end));
             border-radius: 10px;
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
@@ -289,9 +290,20 @@
             display: flex;
             gap: 14px;
             align-items: center;
-            padding: 16px 20px;
+            padding: 16px 72px 16px 20px;
             cursor: pointer;
             user-select: none;
+        }
+
+        .crit-card > .eot-link-btn {
+            position: absolute;
+            z-index: 2;
+            top: 17px;
+            right: 48px;
+            margin: 0;
+            color: var(--muted);
+            --eot-focus: var(--lds-blue);
+            --eot-accent: var(--lds-gold);
         }
 
         .card-head:hover {
@@ -577,6 +589,8 @@
         }
     </style>
     <link rel="stylesheet" href="../resource-nav.css" />
+  <link rel="stylesheet" href="../deep-links.css">
+  <script src="../deep-links.js"></script>
 </head>
 
 <body>
@@ -1302,7 +1316,7 @@
                 ? `<div class="refs"><div class="refs-title">Scriptures &amp; further reading</div>${chips}${sources}</div>` : '';
 
             return `
-  <div class="crit-card" data-cat="${c.cat}" data-index="${index}">
+  <div class="crit-card" id="criticism-${String(c.num).padStart(2, '0')}" data-cat="${c.cat}" data-index="${index}">
     <div class="card-head" role="button" tabindex="0" aria-expanded="false">
       <div class="num-badge">${c.num}</div>
       <div class="head-text">
@@ -1312,16 +1326,16 @@
       ${CHEVRON}
     </div>
     <div class="card-body">
-      <div class="block criticism">
+      <div class="block criticism" id="criticism-${String(c.num).padStart(2, '0')}-claim">
         <p class="block-label">${ICON_CRIT} The Criticism</p>
         <p>${markupTerms(c.criticism, links)}</p>
       </div>
-      <div class="block response">
+      <div class="block response" id="criticism-${String(c.num).padStart(2, '0')}-response">
         <p class="block-label">${ICON_RESP} The Latter-day Saint Response</p>
         ${respParas}
         ${bullets}
       </div>
-      ${refs}
+      ${refs ? refs.replace('class="refs"', `class="refs" id="criticism-${String(c.num).padStart(2, '0')}-references"`) : ''}
     </div>
   </div>`;
         }
@@ -1341,6 +1355,15 @@
             }).join('');
 
             cardsEl.innerHTML = html || '<div class="empty">No criticisms match your search. Try a different term or clear the filters.</div>';
+            cardsEl.querySelectorAll('.crit-card').forEach(card => {
+                const index = Number(card.dataset.index);
+                const criticism = criticisms[index];
+                EOTDeepLinks.addLinkButton(card, { label: `Criticism ${criticism.num}: ${criticism.title}` });
+                [['.block.criticism', 'claim'], ['.block.response', 'response'], ['.refs', 'references']].forEach(([selector, label]) => {
+                    const section = card.querySelector(selector);
+                    if (section) EOTDeepLinks.addLinkButton(section, { label: `Criticism ${criticism.num}: ${label}` });
+                });
+            });
             countEl.textContent = `Showing ${shown} of ${criticisms.length} criticisms`;
         }
 
@@ -1349,10 +1372,28 @@
 
         buildCategories();
         render();
+        EOTDeepLinks.configure({
+            resolve(id) {
+                const match = id.match(/^criticism-(\d{2})(?:-(?:claim|response|references))?$/);
+                if (!match) return null;
+                const index = Number(match[1]) - 1;
+                if (!criticisms[index]) return null;
+                searchInput.value = '';
+                catSelect.value = '';
+                render();
+                return document.getElementById(id);
+            },
+            reveal(target) {
+                const card = target.closest('.crit-card');
+                if (!card) return;
+                card.classList.add('open');
+                card.querySelector('.card-head')?.setAttribute('aria-expanded', 'true');
+            }
+        });
 
         // Card open/close (event delegation)
         cardsEl.addEventListener('click', (e) => {
-            if (e.target.closest('.term') || e.target.closest('a')) return;
+            if (e.target.closest('.term') || e.target.closest('a,.eot-link-btn')) return;
             const head = e.target.closest('.card-head');
             if (!head) return;
             const card = head.closest('.crit-card');
@@ -1360,6 +1401,7 @@
             head.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
         cardsEl.addEventListener('keydown', (e) => {
+            if (e.target.closest('.eot-link-btn')) return;
             if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.card-head')) {
                 e.preventDefault();
                 e.target.closest('.card-head').click();

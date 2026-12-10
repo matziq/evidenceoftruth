@@ -10,6 +10,8 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml"
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23003366'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23c9a961'%3EK%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="../deep-links.css">
+    <script src="../deep-links.js"></script>
     <style>
         :root {
             --lds-blue: #003366;
@@ -609,6 +611,40 @@
 
         .passage .pcite a {
             font-weight: 600;
+        }
+
+        /* ---------- Copy-link buttons (shared deep-links module) ---------- */
+        :root {
+            --eot-accent: var(--lds-gold);
+            --eot-focus: var(--accent);
+        }
+
+        .passage .pcite .eot-link-btn,
+        .version-head .eot-link-btn,
+        .gloss-card .eot-link-btn,
+        .topic-current .eot-link-btn {
+            width: 26px;
+            height: 26px;
+            margin-left: 2px;
+        }
+
+        .passage .pcite .eot-link-btn svg,
+        .version-head .eot-link-btn svg,
+        .gloss-card .eot-link-btn svg,
+        .topic-current .eot-link-btn svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .gloss-card h4 .eot-link-btn {
+            float: right;
+            margin: -4px -6px 0 4px;
+        }
+
+        .topic-current .topic-current-label {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--ink);
         }
 
         .passage .hl-btn {
@@ -1599,6 +1635,32 @@
             var topicSelect = document.getElementById("topicSelect");
             var topicLinksEl = document.getElementById("topicLinks");
             var allPassages = Array.prototype.slice.call(document.querySelectorAll(".passage"));
+            allPassages.forEach(function (p) {
+                var version = p.closest(".version-column").querySelector(".vname").textContent.trim();
+                var topic = TOPICS[p.getAttribute("data-topic")];
+                EOTDeepLinks.addLinkButton(p, {
+                    host: p.querySelector(".pcite") || p,
+                    label: version + " — " + (topic ? topic.label : p.getAttribute("data-topic"))
+                });
+            });
+            ["hero-top", "controls", "compareGrid", "sources", "glossary-list"].forEach(function (id) {
+                var section = document.getElementById(id);
+                var heading = section.querySelector("h1,h2");
+                EOTDeepLinks.addLinkButton(section, {
+                    host: heading || section,
+                    label: heading ? heading.textContent.trim() : id
+                });
+            });
+            var sourceItems = Array.prototype.slice.call(document.querySelectorAll("#sources li"));
+            EOTDeepLinks.assignIds(sourceItems, {
+                prefix: "kfd-source-",
+                text: function (item) { return item.querySelector("a") ? item.querySelector("a").textContent : item.textContent; }
+            });
+            sourceItems.forEach(function (item) {
+                EOTDeepLinks.addLinkButton(item, {
+                    label: item.querySelector("a") ? item.querySelector("a").textContent.trim() : "Source"
+                });
+            });
 
             function renderTopicLinks(topicId) {
                 topicLinksEl.innerHTML = "";
@@ -1767,6 +1829,21 @@
                     setExpanded(VERSIONS[nextIdx]);
                 });
             });
+            EOTDeepLinks.configure({
+                reveal: function (target) {
+                    var passage = target.closest(".passage");
+                    if (passage && passage.classList.contains("hidden-by-filter")) {
+                        topicSelect.value = "all";
+                        applyTopicFilter();
+                    }
+                    var column = target.closest(".version-column");
+                    if (column) {
+                        setExpanded(column.getAttribute("data-version"));
+                    } else if (body.classList.contains("reading-mode")) {
+                        closeReading();
+                    }
+                }
+            });
             document.addEventListener("keydown", function (e) {
                 if (e.key === "Escape" && body.classList.contains("reading-mode")) { closeReading(); }
             });
@@ -1814,9 +1891,14 @@
                 var g = GLOSSARY[key];
                 var card = document.createElement("div");
                 card.className = "gloss-card";
+                card.id = "kfd-glossary-" + EOTDeepLinks.slugify(key);
                 card.innerHTML = "<h4>" + g.term + "</h4><p>" + g.def + "</p>" +
                     (g.link ? '<a href="' + g.link + '" target="_blank" rel="noopener">' + g.linkLabel + " \u2197</a>" : "");
                 glossaryGrid.appendChild(card);
+                EOTDeepLinks.addLinkButton(card, {
+                    host: card.querySelector("h4"),
+                    label: g.term + " glossary definition"
+                });
             });
 
         })();
